@@ -10,24 +10,31 @@ Sinaide Bezerra Nunes — Orientador
 
 ---
 
-_Contexto_
+<!-- Contexto -->
 
-## Importância da criptografia
+## A criptografia
+
+Protege o sigilo, a integridade e a autenticidade das comunicações digitais
+
+Necessária desde o home banking às mensagens pessoais.
 
 ---
 
+## A proteção não é permanente
 
-Algum dado sobre a porcentragem de vulnerabilidade
+**84% das organizações** acreditam que pelo menos parte de seus dados criptografados já está vulnerável a ataques de “colha agora, decifre depois”.
 
-ex.: 80% dos Dispositivos domesticos estão vulneráveis...
+_Pesquisa com 1.001 decisores de TI e cibersegurança nos EUA, Reino Unido e Austrália (DigiCert/Propeller Insights, 2026). [Fonte](https://digicert.com/news/quantum-security-deployment-remains-stuck)_
+
 ---
 
-## A ameaça quântica
+## A computação quântica 
 
-A computação quântica é uma area de estudo ameaça os esquemas clássicos de criptografia amplamente utiliza-
-dos.
+Área de conhecimento que desenvolve computadores e algoritmos quânticos
 
-- **Algoritmo de Shor** — Quebra RSA, ECC e Diffie-Hellman.
+Viabiliza ataques capazes de comprometer algoritmos de criptografia amplamente utilizados.
+
+- **Algoritmo de Shor**: Ameaça RSA, ECC e Diffie-Hellman.
 
 <!-- "Isso dá abertura a novos ataques como..." -->
 
@@ -37,25 +44,31 @@ dos.
 
 ## Harvest now, decrypt later
 
-Dados capturados hoje podem ser decifrados no futuro.
+Captura dados criptografados para decifra-los quando computadores quânticos estiverem acessíveis.
+
+Válido para qualquer uso convencional de redes
 
 <!-- Primeira porcentagem também pode vir aqui -->
 
 ---
 
-## PQC
+## Criptografia pós-quântica (PQC)
 
-Com o surgimento da criptografia pós-quântica (PQC) que é resistente a tal ameaça
+Resiste à ameaça dos algoritmos quânticos
 
----
-
-Dado sobre eminete adoção
-ex.: 90% das residências vão precisar adotar até 2027...
 
 ---
 
-1. Qual é o custo computacional dos esquemas pós-quânticos frente aos equivalentes clássicos em hardware convencional?
-2. Os algoritmos pós-quânticos são eficientes o bastante para o uso cotidiano?
+## No cotidiano, a migração já começou
+
+**Mais de 65% do tráfego humano atendido pela Cloudflare já usa criptografia pós-quântica**. _[Fonte: Cloudflare, 2026](https://blog.cloudflare.com/post-quantum-roadmap/). O percentual se refere à rede da empresa, não à internet inteira._
+
+---
+
+## Objetivo da pesquisa
+
+1. Qual é o custo computacional dos esquemas pós-quânticos frente aos equivalentes clássicos em hardware convencional? <!-- .element: class="fragment" -->
+2. Os algoritmos pós-quânticos são eficientes o bastante para o uso cotidiano? <!-- .element: class="fragment" -->
 
 ---
 
@@ -76,7 +89,7 @@ CATEGORIAS DE SEGURANÇA DO NIST
 
 -->
 
-_Trabalhos relacionados_
+<!-- _Trabalhos relacionados_ -->
 
 ## O que a literatura já mostrou
 
@@ -92,13 +105,13 @@ Hanna et al., 2024 · Abbasi et al., 2025
 
 ### Migração organizacional
 
-Transição por fases e implantação híbrida para reduzir riscos.
+Implantação híbrida viável, com latência comparável à clássica.
 
-Kübler; Ryan, 2024
+Souvatzidaki et al., 2025
 
 ---
 
-_Metodologia_
+<!-- _Metodologia_ -->
 
 # Metodologia
 
@@ -117,7 +130,7 @@ _Metodologia_
 
 ---
 
-_Etapas 1 e 2_
+<!-- _Etapas 1_ -->
 
 ## Planejar as Métricas
 
@@ -130,6 +143,8 @@ _Etapas 1 e 2_
 
 ---
 
+<!-- _Etapa 2_ -->
+
 ## Definir os Desafios
 
 - **Assinatura de mensagens** — gerar chave → assinar → verificar
@@ -138,15 +153,13 @@ _Etapas 1 e 2_
 
 ---
 
-_Etapa 3_
+<!-- _Etapa 3_ -->
 
 ## Seleção dos pares de algoritmos
 
 - **Mesmo desafio** — Os dois algoritmos resolvem o mesmo problema.
 - **Nível 1, 3 e 5 do NIST** — Diferentes exigências criptográficas
 - 250.000 repetições, pois...
-
----
 
  ## Seleção dos pares de algoritmos
 
@@ -160,7 +173,7 @@ _Etapa 3_
 
 ---
 
-_Etapa 4 · Execução dos testes_
+<!-- _Etapa 4 · Execução dos testes_ -->
 
 ## Testes isolados e monitorados
 
@@ -173,7 +186,7 @@ _Etapa 4 · Execução dos testes_
 
 ---
 
-_Resultados_
+<!-- _Resultados_ -->
 
 ## Visão geral dos resultados
 
@@ -189,7 +202,7 @@ _Resultados_
 
 ---
 
-_Resultados_
+<!-- _Resultados_ -->
 
 ## ECDSA vs DSS
 
@@ -211,7 +224,7 @@ _Resultados_
 
 ---
 
-_Resultados_
+<!-- _Resultados_ -->
 
 ## ECIES vs McEliece
 
@@ -234,7 +247,7 @@ _Resultados_
 
 ---
 
-_Resultados_
+<!-- _Resultados_ -->
 
 ## ECDH vs KEM
 
@@ -256,7 +269,7 @@ _Resultados_
 
 ---
 
-_Resultados_
+<!-- _Resultados_ -->
 
 ## Discussão dos resultados
 
@@ -274,7 +287,7 @@ _Resultados_
 
 ---
 
-_Conclusão_
+<!-- _Conclusão_ -->
 
 ## Respostas às questões de pesquisa
 
@@ -291,7 +304,7 @@ _Conclusão_
 
 ---
 
-_Conclusão_
+<!-- _Conclusão_ -->
 
 ## Migração viável, mas como projeto de engenharia
 
@@ -308,7 +321,7 @@ _Conclusão_
 
 ---
 
-_Conclusão_
+<!-- _Conclusão_ -->
 
 ## Trabalhos futuros
 
