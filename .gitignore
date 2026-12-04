@@ -33,3 +33,7 @@ Thumbs.db
 # Temporary
 *.tmp
 *.bak
+
+# Slides
+slides/node_modules/
+slides/*.pdf
