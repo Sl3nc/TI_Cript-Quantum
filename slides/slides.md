@@ -113,7 +113,7 @@ Souvatzidaki et al., 2025
 ![](<assets/img/M(2).png>)
 
 - Escrito em C
-- Bibliotecas de referência:
+- Usa bibliotecas de referência
   - OpenSSL (Clássicos)
   - Liboqs (Pós-Quânticos)
 
@@ -136,9 +136,11 @@ Souvatzidaki et al., 2025
 
 ### 2) Definir os Desafios
 
-- **Assinatura de mensagens**: gerar chave → assinar → verificar
-- **Troca de chaves**: gerar chaves → derivar segredo comum
-- **Cifração**: gerar chave → cifrar → decifrar
+| Desafio                 | Operações                            |
+| ----------------------- | ------------------------------------ |
+| Assinatura de mensagens | gerar chave → assinar → verificar    |
+| Troca de chaves         | gerar chaves → derivar segredo comum |
+| Cifração                | gerar chave → cifrar → decifrar      |
 
 ---
 
@@ -146,9 +148,9 @@ Souvatzidaki et al., 2025
 
 ### 3) Seleção dos pares de algoritmos
 
-- O par de algoritmos resolvem o mesmo desafio.
-- Nível 1, 3 e 5 do NIST
-- 250.000 repetições
+- O par de algoritmos resolvem o mesmo desafio. <!-- .element: class="fragment" -->
+- Nível 1, 3 e 5 do NIST <!-- .element: class="fragment" -->
+- 250.000 repetições <!-- .element: class="fragment" -->
 
 | Desafio         | Tradicional (OpenSSL) | Pós-quântico (liboqs) |
 | --------------- | --------------------- | --------------------- |
