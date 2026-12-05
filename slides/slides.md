@@ -1,13 +1,15 @@
 # Criptografia pós-quântica: Impactos No Uso Comum
 
+PUC Minas - Instituto de Ciências Exatas e Informática
+
 Integrantes:
 
 - Pedro Henrique Resende Menezes
 - Thiago Caetano Dantas
 
-Orientador: Sinaide Bezerra Nunes
+Orientador:
 
-> PUC Minas · Instituto de Ciências Exatas e Informática
+- Sinaide Bezerra Nunes
 
 ---
 
@@ -21,7 +23,7 @@ Orientador: Sinaide Bezerra Nunes
 
 > Laurie Locascio, diretora do NIST (tradução adaptada). [Fonte: _The Record_](https://therecord.media/nist-selects-first-group-of-quantum-resistant-encryption-tools) <citation src="1"></citation>
 
-<!-- Isso significa que os dados de empresas, governos e os seus próprios dados pessoais sofrem grande ameaça dada o crescente desenvolvimento da computação quântica -->
+<!-- Isso significa que os dados de empresas, governos e seus próprios dados pessoais sofrem grande ameaça com o crescente desenvolvimento da computação quântica -->
 
 ---
 
@@ -51,13 +53,15 @@ Executada em computadores comuns.
 
 ### Problema
 
-**Considerando essa eminente migração, quais os impactos dela no seu uso comum?**
+Considerando essa eminente migração, quais são os impactos dela no uso comum?
 
-- Seu computador pessoal ficará mais lento?  <!-- .element: class="fragment" -->
+Sem os dados, não saberemos!
 
-- Precisará investir em mais armazenamento?  <!-- .element: class="fragment" -->
+- Seu computador pessoal ficará mais lento? <!-- .element: class="fragment" -->
 
-- Enviar e-mails e mensagens irá demorar mais?  <!-- .element: class="fragment" -->
+- Precisará investir em mais armazenamento? <!-- .element: class="fragment" -->
+
+- Enviar e-mails e mensagens irá demorar mais? <!-- .element: class="fragment" -->
 
 <!-- Destacar a falta de dados para conhecer como sera esse impacto? -->
 
@@ -80,13 +84,13 @@ Desenvolvimento e padronização da PQC
 
 <!-- Especificar os niveis -->
 
-|  Nível  | Referência |
-| :-----: | :--------: |
-| Nível 1 |  AES-128   |
-| Nível 2 |  SHA-256   |
-| Nível 3 |  AES-192   |
-| Nível 4 |  SHA-384   |
-| Nível 5 |  AES-256   |
+| Nível de Segurança | Referência |
+| :----------------: | :--------: |
+|      Nível 1       |  AES-128   |
+|      Nível 2       |  SHA-256   |
+|      Nível 3       |  AES-192   |
+|      Nível 4       |  SHA-384   |
+|      Nível 5       |  AES-256   |
 
 ---
 
@@ -267,10 +271,10 @@ Mesmos recursos por contâiner
 
 ### Respostas às Questões
 
-| Questão                     | Resposta                                                                 |
-| --------------------------- | ------------------------------------------------------------------------ |
-| Custo computacional         | Preparada em processamento; parcial em armazenamento, banda e maturidade |
-| Eficiência no uso cotidiano | Sim, com ressalvas que dependem do desafio e do parâmetro                |
+| Questão                                                                                                                 | Resposta                                                  |
+| ----------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| Qual é o **custo computacional dos esquemas pós-quânticos** frente aos equivalentes clássicos em hardware convencional? | Preparada em processamento; parcial em armazenamento      |
+| Os algoritmos pós-quânticos **são eficientes o bastante** para o uso cotidiano?                                         | Sim, com ressalvas que dependem do desafio e do parâmetro |
 
 ---
 
@@ -280,16 +284,14 @@ Mesmos recursos por contâiner
 
 Migração viável, mas como projeto de engenharia
 
-| Recomendação                             | Motivo                                           |
-| ---------------------------------------- | ------------------------------------------------ |
-| Implantação híbrida                      | Etapa intermediária para reduzir risco           |
-| Orçar banda e armazenamento              | Chaves de até 1,29 MiB; chave pública ~12× maior |
-| Escolher o parâmetro por perfil de carga | Elevar o nível não implica maior custo           |
-| Não tratar como troca de biblioteca      | Exige planejamento, medição e validação          |
+- Elevar o nível de segurança não implica necessáriamente em maior custo; <!-- .element: class="fragment" -->
+- Não tratar como troca de biblioteca, pois exige planejamento, medição e validação; <!-- .element: class="fragment" -->
+- Dimensionar orçamento de armazenamento para chaves e textos cifrados maiores. <!-- .element: class="fragment" -->
 
-- Desempenho não equivale a segurança de implantação.
-- Ataques físicos, de canal lateral e de injeção de falhas continuam viáveis.
-- Contramedidas acrescentam custo que o benchmark não captura.
+
+### Ressalvas <!-- .element: class="fragment" -->
+- Ataques físicos, de canal lateral e de injeção de falhas continuam viáveis; <!-- .element: class="fragment" -->
+- Contramedidas acrescentam custo que o benchmark não captura. <!-- .element: class="fragment" -->
 
 ---
 
