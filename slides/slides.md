@@ -260,10 +260,10 @@ Mesmos recursos por contâiner
 
 ### Principais Resultados
 
-- Ganho vem da implementação: os três clássicos foram mais lentos no nível 3 que no 5 (curva P-384 sem otimização no OpenSSL).
-- Níveis 1 e 5 comparam melhor; benchmark de PQC deve ser lido junto da implementação.
-- A vantagem sai do processador e vai para armazenamento e transmissão.
-- CPU isolada engana em cargas curtas: as execuções do KEM duraram de 8 a 18 s.
+- Ganho vem da implementação: os três clássicos foram mais lentos no nível 3 que no 5 (curva P-384 sem otimização no OpenSSL). <!-- .element: class="fragment" -->
+- Níveis 1 e 5 comparam melhor; benchmark de PQC deve ser lido junto da implementação. <!-- .element: class="fragment" -->
+- A vantagem sai do processador e vai para armazenamento e transmissão. <!-- .element: class="fragment" -->
+- CPU isolada engana em cargas curtas: as execuções do KEM duraram de 8 a 18 s. <!-- .element: class="fragment" -->
 
 ---
 
