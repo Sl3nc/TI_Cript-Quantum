@@ -1,10 +1,11 @@
 # Criptografia pós-quântica: Impactos No Uso Comum
 
-Pedro Henrique Resende Menezes — Sistemas de Informação
+Integrantes:
 
-Thiago Caetano Dantas — Sistemas de Informação
+- Pedro Henrique Resende Menezes
+- Thiago Caetano Dantas
 
-Sinaide Bezerra Nunes — Orientador
+Orientador: Sinaide Bezerra Nunes
 
 > PUC Minas · Instituto de Ciências Exatas e Informática
 
@@ -14,66 +15,82 @@ Sinaide Bezerra Nunes — Orientador
 
 <!-- Segundo Laure Locascio, diretora do Instituo Nacional de Padrões e Tecnologia dos Estados Unidos -->
 
+## Introdução
+
 "Especialistas preveem que **computadores quânticos** capazes de **quebrar as criptografia atuais** poderão surgir dentro de **uma década**, ameaçando a segurança e a privacidade de indivíduos, organizações e nações."
 
-> — Laurie Locascio, diretora do NIST (tradução adaptada). [Fonte: *The Record*](https://therecord.media/nist-selects-first-group-of-quantum-resistant-encryption-tools) <citation src="1"></citation>
+> Laurie Locascio, diretora do NIST (tradução adaptada). [Fonte: _The Record_](https://therecord.media/nist-selects-first-group-of-quantum-resistant-encryption-tools) <citation src="1"></citation>
 
 <!-- Isso significa que os dados de empresas, governos e os seus próprios dados pessoais sofrem grande ameaça dada o crescente desenvolvimento da computação quântica -->
 
 ---
 
+## Introdução
+
 "**84% das organizações** acreditam que pelo menos parte de seus dados criptografados **já estão vulneráveis** a ataques de _Harvest now, decrypt later_".
 
-> - Pesquisa com 1.001 decisores de TI e cibersegurança nos EUA, Reino Unido e Austrália (DigiCert/Propeller Insights, 2026). [Fonte](https://digicert.com/news/quantum-security-deployment-remains-stuck) <citation src="1"></citation>
+> Pesquisa com 1.001 decisores de TI e cibersegurança nos EUA, Reino Unido e Austrália (DigiCert/Propeller Insights, 2026). [Fonte](https://digicert.com/news/quantum-security-deployment-remains-stuck) <citation src="1"></citation>
 
 <!-- Captura dados criptografados para decifra-los quando computadores quânticos estiverem acessíveis. -->
 
 ---
 
-## Criptografia pós-quântica (PQC)
+## Introdução
+
+### Criptografia pós-quântica (PQC)
 
 Nova geração de algoritmos criptográficos projetados para resistir a ataques de computadores quânticos.
 
-São executados em computadores comuns.
+Executada em computadores comuns.
 
 ---
 
 <!-- Como isso chega ao usuário - Problema - Justificativa -->
 
-## Considerando essa eminente migração, quais os impactos dela no seu comum?
+## Introdução
 
-- Seu computador pessoal ficará mais lento?
+### Problema
 
-- Seu computador pessoal precisará de mais memória?
+**Considerando essa eminente migração, quais os impactos dela no seu uso comum?**
+
+- Seu computador pessoal ficará mais lento?  <!-- .element: class="fragment" -->
+
+- Precisará investir em mais armazenamento?  <!-- .element: class="fragment" -->
+
+- Enviar e-mails e mensagens irá demorar mais?  <!-- .element: class="fragment" -->
 
 <!-- Destacar a falta de dados para conhecer como sera esse impacto? -->
 
 ---
 
-## Objetivo da pesquisa
+## Introdução
+
+### Objetivos
 
 1. Qual é o custo computacional dos esquemas pós-quânticos frente aos equivalentes clássicos em hardware convencional? <!-- .element: class="fragment" -->
 2. Os algoritmos pós-quânticos são eficientes o bastante para o uso cotidiano? <!-- .element: class="fragment" -->
 
 ---
 
-<!-- Fundamentação teórica -->
+## Fundamentação Teórica
 
-## Papel do NIST e sua categorização
+### Papel do NIST
 
-| Nível | Referência |
-| :---: | :---: |
-| Nível 1 | AES-128 |
-| Nível 2 | SHA-256 |
-| Nível 3 | AES-192 |
-| Nível 4 | SHA-384 |
-| Nível 5 | AES-256 |
+Desenvolvimento e padronização da PQC
+
+<!-- Especificar os niveis -->
+
+|  Nível  | Referência |
+| :-----: | :--------: |
+| Nível 1 |  AES-128   |
+| Nível 2 |  SHA-256   |
+| Nível 3 |  AES-192   |
+| Nível 4 |  SHA-384   |
+| Nível 5 |  AES-256   |
 
 ---
 
-<!-- _Trabalhos relacionados_ -->
-
-## O que a literatura já mostrou
+## Trabalhos Relacionados
 
 Implantação híbrida viável, com latência comparável à clássica.
 
@@ -81,9 +98,9 @@ Souvatzidaki et al., 2025
 
 ---
 
-<!-- _Metodologia_ -->
-
 ## Metodologia
+
+### Sequência de etapas
 
 ![](<assets/img/M(2).png>)
 
@@ -91,18 +108,20 @@ Souvatzidaki et al., 2025
 
 ## Metodologia
 
+### Benchmark
+
 ![](<assets/img/M(2).png>)
 
 - Escrito em C
-- Bibliotecas de referência: 
+- Bibliotecas de referência:
   - OpenSSL (Clássicos)
   - Liboqs (Pós-Quânticos)
 
 ---
 
-<!-- _Etapas 1_ -->
+## Metodologia
 
-## Planejar as Métricas
+### 1) Planejar as Métricas
 
 | Indicador                | Unidade |
 | ------------------------ | ------: |
@@ -113,37 +132,37 @@ Souvatzidaki et al., 2025
 
 ---
 
-<!-- _Etapa 2_ -->
+## Metodologia
 
-## Definir os Desafios
+### 2) Definir os Desafios
 
-- **Assinatura de mensagens** — gerar chave → assinar → verificar
-- **Troca de chaves** — gerar chaves → derivar segredo comum
-- **Cifração** — gerar chave → cifrar → decifrar
+- **Assinatura de mensagens**: gerar chave → assinar → verificar
+- **Troca de chaves**: gerar chaves → derivar segredo comum
+- **Cifração**: gerar chave → cifrar → decifrar
 
 ---
 
-<!-- _Etapa 3_ -->
+## Metodologia
 
-## Seleção dos pares de algoritmos
+### 3) Seleção dos pares de algoritmos
 
 - O par de algoritmos resolvem o mesmo desafio.
 - Nível 1, 3 e 5 do NIST
 - 250.000 repetições
 
- ## Seleção dos pares de algoritmos
-
 | Desafio         | Tradicional (OpenSSL) | Pós-quântico (liboqs) |
-| --------------- | --------------------- | --------------------- | 
-| Assinatura      | ECDSA                 | DSS                   |  
-| Troca de chaves | ECDH                  | KEM                   |   
-| Cifração        | ECIES                 | McEliece              |   
+| --------------- | --------------------- | --------------------- |
+| Assinatura      | ECDSA                 | DSS                   |
+| Troca de chaves | ECDH                  | KEM                   |
+| Cifração        | ECIES                 | McEliece              |
 
 ---
 
-<!-- _Etapa 4 · Execução dos testes_ -->
+## Metodologia
 
-## Testes isolados e monitorados
+### 4) Execução dos testes
+
+Testes isolados e monitorados
 
 - **Docker**: Ambiente isolado de execução
 - **cAdvisor**: coleta de uso de recursos
@@ -155,85 +174,85 @@ Mesmos recursos por contâiner
 
 ---
 
-<!-- _Resultados_ -->
+## Resultados
 
-## Visão geral dos resultados
+### Visão Geral
 
 - Pós-quântico igual ou mais rápido nos três desafios.
 - Em nenhum cenário o pós-quântico consumiu mais CPU.
 
-| Desafio         | Clássico |       Tempo | Pós-quântico | Tempo |
-| --------------- | -------- | ----------: | ------------ | ----: |
-| Assinatura      | ECDSA    |  5 min 54 s | DSS          | 1 min 33 s |
-| Troca de chaves | ECDH     |  9 min 51 s | KEM          |       18 s |
-| Cifração        | ECIES    |  9 min 09 s | McEliece     |       58 s |
+| Desafio         | Clássico |      Tempo | Pós-quântico |      Tempo |
+| --------------- | -------- | ---------: | ------------ | ---------: |
+| Assinatura      | ECDSA    | 5 min 54 s | DSS          | 1 min 33 s |
+| Troca de chaves | ECDH     | 9 min 51 s | KEM          |       18 s |
+| Cifração        | ECIES    | 9 min 09 s | McEliece     |       58 s |
 
 ---
 
-<!-- _Resultados_ -->
+## Resultados
 
-## ECDSA vs DSS
+### ECDSA vs DSS
 
 - DSS ~3,8× mais rápido no ciclo completo, com memória equivalente.
 - Verificação 3,0×, 16,8× e 8,8× mais rápida nos 3 níveis.
 - Nível 1: ECDSA assina 2,7× mais rápido (35,83 µs contra 96,36 µs).
 - ECDSA cresce ~7,4× do nível 1 ao 5; DSS, ~2,3×.
 
-| Métrica (nível 5)    |     ECDSA |        DSS |
-| -------------------- | --------: | ---------: |
+| Métrica (nível 5)    |      ECDSA |        DSS |
+| -------------------- | ---------: | ---------: |
 | Tempo total          | 5 min 54 s | 1 min 33 s |
-| Consumo médio de CPU |     86.7% |      68.1% |
-| Consumo médio de RAM |  1.34 MiB |   1.39 MiB |
-| Geração de chave     | 254.67 µs |   88.48 µs |
-| Assinatura           | 391.24 µs |  189.50 µs |
-| Verificação          | 753.88 µs |   85.61 µs |
+| Consumo médio de CPU |      86.7% |      68.1% |
+| Consumo médio de RAM |   1.34 MiB |   1.39 MiB |
+| Geração de chave     |  254.67 µs |   88.48 µs |
+| Assinatura           |  391.24 µs |  189.50 µs |
+| Verificação          |  753.88 µs |   85.61 µs |
 
 ---
 
-<!-- _Resultados_ -->
+## Resultados
 
-## ECIES vs McEliece
+### ECIES vs McEliece
 
 - McEliece ~9,5× mais rápido no total: ~89,4% menos tempo de CPU.
 - Keygen custa 204,37 ms, mas responde por só 0,17% a 0,35% do ciclo (chave gerada uma vez).
 - Memória média 3,15 MiB contra 1,38 MiB; chave chega a ~1,29 MiB (133 B no ECIES).
 - O preço da resistência quântica está em gerar, armazenar e transmitir chaves, não em cifrar.
 
-| Métrica (nível 5)      |    ECIES | McEliece |
-| ---------------------- | -------: | -------: |
-| Tempo total            | 9 min 09 s |     58 s |
-| Consumo médio de CPU   |    91.6% |    54.1% |
-| Consumo médio de RAM   | 1.38 MiB | 3.15 MiB |
-| Geração de chave       | 263.08 µs | 204.37 ms |
-| Encapsulamento         | 475.96 µs |  78.14 µs |
-| Desencapsulamento      | 475.59 µs | 148.59 µs |
-| Cifragem / decifragem  | 2.50 / 2.08 µs | 1.45 / 1.50 µs |
+| Métrica (nível 5)     |          ECIES |       McEliece |
+| --------------------- | -------------: | -------------: |
+| Tempo total           |     9 min 09 s |           58 s |
+| Consumo médio de CPU  |          91.6% |          54.1% |
+| Consumo médio de RAM  |       1.38 MiB |       3.15 MiB |
+| Geração de chave      |      263.08 µs |      204.37 ms |
+| Encapsulamento        |      475.96 µs |       78.14 µs |
+| Desencapsulamento     |      475.59 µs |      148.59 µs |
+| Cifragem / decifragem | 2.50 / 2.08 µs | 1.45 / 1.50 µs |
 
 ---
 
-<!-- _Resultados_ -->
+## Resultados
 
-## ECDH vs KEM
+### ECDH vs KEM
 
 - Maior vantagem do estudo: KEM 12×, 105× e 33× mais rápido nos níveis 1, 3 e 5.
 - Nível 5: keygen ~11×, encapsulamento ~19× e desencapsulamento ~17× mais rápidos.
 - As três operações do KEM custam o mesmo (~23 a 28 µs).
 - Contrapartida: chave pública ~12× maior.
 
-| Métrica (nível 5)  |     ECDH |     KEM |
-| ------------------ | -------: | ------: |
-| Tempo total        | 9 min 51 s |    18 s |
-| Consumo médio de CPU |   90.5% |   30.9% |
-| Consumo médio de RAM | 1.35 MiB | 1.19 MiB |
-| Geração de chave   | 251.21 µs | 22.68 µs |
-| Encapsulamento     | 460.53 µs | 24.20 µs |
-| Desencapsulamento  | 459.77 µs | 27.57 µs |
+| Métrica (nível 5)    |       ECDH |      KEM |
+| -------------------- | ---------: | -------: |
+| Tempo total          | 9 min 51 s |     18 s |
+| Consumo médio de CPU |      90.5% |    30.9% |
+| Consumo médio de RAM |   1.35 MiB | 1.19 MiB |
+| Geração de chave     |  251.21 µs | 22.68 µs |
+| Encapsulamento       |  460.53 µs | 24.20 µs |
+| Desencapsulamento    |  459.77 µs | 27.57 µs |
 
 ---
 
-<!-- _Resultados_ -->
+## Resultados
 
-## Discussão dos resultados
+### Principais Resultados
 
 - Ganho vem da implementação: os três clássicos foram mais lentos no nível 3 que no 5 (curva P-384 sem otimização no OpenSSL).
 - Níveis 1 e 5 comparam melhor; benchmark de PQC deve ser lido junto da implementação.
@@ -242,27 +261,29 @@ Mesmos recursos por contâiner
 
 ---
 
-<!-- _Conclusão_ -->
+## Conclusão
 
-## Respostas às questões de pesquisa
+### Respostas às Questões
 
-| Questão | Resposta |
-| --- | --- |
-| Custo computacional | Preparada em processamento; parcial em armazenamento, banda e maturidade |
-| Eficiência no uso cotidiano | Sim, com ressalvas que dependem do desafio e do parâmetro |
+| Questão                     | Resposta                                                                 |
+| --------------------------- | ------------------------------------------------------------------------ |
+| Custo computacional         | Preparada em processamento; parcial em armazenamento, banda e maturidade |
+| Eficiência no uso cotidiano | Sim, com ressalvas que dependem do desafio e do parâmetro                |
 
 ---
 
-<!-- _Conclusão_ -->
+## Conclusão
 
-## Migração viável, mas como projeto de engenharia
+### Principais Descobertas
 
-| Recomendação | Motivo |
-| --- | --- |
-| Implantação híbrida | Etapa intermediária para reduzir risco |
-| Orçar banda e armazenamento | Chaves de até 1,29 MiB; chave pública ~12× maior |
-| Escolher o parâmetro por perfil de carga | Elevar o nível não implica maior custo |
-| Não tratar como troca de biblioteca | Exige planejamento, medição e validação |
+Migração viável, mas como projeto de engenharia
+
+| Recomendação                             | Motivo                                           |
+| ---------------------------------------- | ------------------------------------------------ |
+| Implantação híbrida                      | Etapa intermediária para reduzir risco           |
+| Orçar banda e armazenamento              | Chaves de até 1,29 MiB; chave pública ~12× maior |
+| Escolher o parâmetro por perfil de carga | Elevar o nível não implica maior custo           |
+| Não tratar como troca de biblioteca      | Exige planejamento, medição e validação          |
 
 - Desempenho não equivale a segurança de implantação.
 - Ataques físicos, de canal lateral e de injeção de falhas continuam viáveis.
@@ -270,18 +291,17 @@ Mesmos recursos por contâiner
 
 ---
 
-<!-- _Conclusão_ -->
+## Conclusão
 
-## Trabalhos futuros
+### Trabalhos Futuros
 
-| Frente | Próximos passos |
-| --- | --- |
-| Algoritmos | HQC, SLH-DSA e Falcon |
-| Plataformas | ARM e IoT de baixo consumo |
-| Métricas | Energia, tráfego e latência de handshake em TLS |
-| implementações |Comparar com outras bibliotecas e arquiteturas |
+| Frente         | Próximos passos                                 |
+| -------------- | ----------------------------------------------- |
+| Algoritmos     | HQC, SLH-DSA e Falcon                           |
+| Plataformas    | ARM e IoT de baixo consumo                      |
+| Métricas       | Energia, tráfego e latência de handshake em TLS |
+| implementações | Comparar com outras bibliotecas e arquiteturas  |
 
 ---
 
 ## Principais Referências
-
