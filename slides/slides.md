@@ -12,56 +12,41 @@ Sinaide Bezerra Nunes — Orientador
 
 <!-- Contexto -->
 
-## A criptografia
+<!-- Segundo Laure Locascio, diretora do Instituo Nacional de Padrões e Tecnologia dos Estados Unidos -->
 
-Protege o sigilo, a integridade e a autenticidade das comunicações digitais
+"Especialistas preveem que **computadores quânticos** capazes de **quebrar as criptografia atuais** poderão surgir dentro de **uma década**, ameaçando a segurança e a privacidade de indivíduos, organizações e nações."
 
-Necessária desde o home banking às mensagens pessoais.
+> — Laurie Locascio, diretora do NIST (tradução adaptada). [Fonte: *The Record*](https://therecord.media/nist-selects-first-group-of-quantum-resistant-encryption-tools) <citation src="1"></citation>
 
----
-
-## A proteção não é permanente
-
-**84% das organizações** acreditam que pelo menos parte de seus dados criptografados já está vulnerável a ataques de “colha agora, decifre depois”.
-
-_Pesquisa com 1.001 decisores de TI e cibersegurança nos EUA, Reino Unido e Austrália (DigiCert/Propeller Insights, 2026). [Fonte](https://digicert.com/news/quantum-security-deployment-remains-stuck)_
+<!-- Isso significa que os dados de empresas, governos e os seus próprios dados pessoais sofrem grande ameaça dada o crescente desenvolvimento da computação quântica -->
 
 ---
 
-## A computação quântica 
+"**84% das organizações** acreditam que pelo menos parte de seus dados criptografados **já estão vulneráveis** a ataques de _Harvest now, decrypt later_".
 
-Área de conhecimento que desenvolve computadores e algoritmos quânticos
+> - Pesquisa com 1.001 decisores de TI e cibersegurança nos EUA, Reino Unido e Austrália (DigiCert/Propeller Insights, 2026). [Fonte](https://digicert.com/news/quantum-security-deployment-remains-stuck) <citation src="1"></citation>
 
-Viabiliza ataques capazes de comprometer algoritmos de criptografia amplamente utilizados.
-
-- **Algoritmo de Shor**: Ameaça RSA, ECC e Diffie-Hellman.
-
-<!-- "Isso dá abertura a novos ataques como..." -->
-
----
-
-<!-- Como isso chega ao usuário -->
-
-## Harvest now, decrypt later
-
-Captura dados criptografados para decifra-los quando computadores quânticos estiverem acessíveis.
-
-Válido para qualquer uso convencional de redes
-
-<!-- Primeira porcentagem também pode vir aqui -->
+<!-- Captura dados criptografados para decifra-los quando computadores quânticos estiverem acessíveis. -->
 
 ---
 
 ## Criptografia pós-quântica (PQC)
 
-Resiste à ameaça dos algoritmos quânticos
+Nova geração de algoritmos criptográficos projetados para resistir a ataques de computadores quânticos.
 
+São executados em computadores comuns.
 
 ---
 
-## No cotidiano, a migração já começou
+<!-- Como isso chega ao usuário - Problema - Justificativa -->
 
-**Mais de 65% do tráfego humano atendido pela Cloudflare já usa criptografia pós-quântica**. _[Fonte: Cloudflare, 2026](https://blog.cloudflare.com/post-quantum-roadmap/). O percentual se refere à rede da empresa, não à internet inteira._
+## Considerando essa eminente migração, quais os impactos dela no seu comum?
+
+- Seu computador pessoal ficará mais lento?
+
+- Seu computador pessoal precisará de mais memória?
+
+<!-- Destacar a falta de dados para conhecer como sera esse impacto? -->
 
 ---
 
@@ -72,12 +57,9 @@ Resiste à ameaça dos algoritmos quânticos
 
 ---
 
-<!--
-*Fundamentação teórica*
+<!-- Fundamentação teórica -->
 
-## Papel do Nist e sua categorização
-
-CATEGORIAS DE SEGURANÇA DO NIST
+## Papel do NIST e sua categorização
 
 | Nível | Referência |
 | :---: | :---: |
@@ -87,23 +69,11 @@ CATEGORIAS DE SEGURANÇA DO NIST
 | Nível 4 | SHA-384 |
 | Nível 5 | AES-256 |
 
--->
+---
 
 <!-- _Trabalhos relacionados_ -->
 
 ## O que a literatura já mostrou
-
-### Dispositivos restritos
-
-O desempenho varia entre ARM Cortex-M e x86; exige reduzir RAM e comprimir chaves.
-
-Hanna et al., 2024 · Abbasi et al., 2025
-
----
-
-## O que a literatura já mostrou
-
-### Migração organizacional
 
 Implantação híbrida viável, com latência comparável à clássica.
 
@@ -113,15 +83,15 @@ Souvatzidaki et al., 2025
 
 <!-- _Metodologia_ -->
 
-# Metodologia
+## Metodologia
 
-[](<assets/img/M(2).png>)
+![](<assets/img/M(2).png>)
 
---- 
+---
 
 ## Metodologia
 
-[](<assets/img/M(2).png>)
+![](<assets/img/M(2).png>)
 
 - Escrito em C
 - Bibliotecas de referência: 
@@ -149,7 +119,7 @@ Souvatzidaki et al., 2025
 
 - **Assinatura de mensagens** — gerar chave → assinar → verificar
 - **Troca de chaves** — gerar chaves → derivar segredo comum
-- **Cifração / decifração (PKE)** — gerar chave → cifrar → decifrar
+- **Cifração** — gerar chave → cifrar → decifrar
 
 ---
 
@@ -157,9 +127,9 @@ Souvatzidaki et al., 2025
 
 ## Seleção dos pares de algoritmos
 
-- **Mesmo desafio** — Os dois algoritmos resolvem o mesmo problema.
-- **Nível 1, 3 e 5 do NIST** — Diferentes exigências criptográficas
-- 250.000 repetições, pois...
+- O par de algoritmos resolvem o mesmo desafio.
+- Nível 1, 3 e 5 do NIST
+- 250.000 repetições
 
  ## Seleção dos pares de algoritmos
 
@@ -167,9 +137,7 @@ Souvatzidaki et al., 2025
 | --------------- | --------------------- | --------------------- | 
 | Assinatura      | ECDSA                 | DSS                   |  
 | Troca de chaves | ECDH                  | KEM                   |   
-| Cifração (PKE)  | ECIES                 | McEliece              |   
-
-
+| Cifração        | ECIES                 | McEliece              |   
 
 ---
 
@@ -177,12 +145,13 @@ Souvatzidaki et al., 2025
 
 ## Testes isolados e monitorados
 
-- **Docker** — Ambiente isolado de execução
-- **cAdvisor** — coleta de uso de recursos
-- **Prometheus** — extração das métricas
-- **Grafana** — dashboards e gráficos
+- **Docker**: Ambiente isolado de execução
+- **cAdvisor**: coleta de uso de recursos
+- **Prometheus**: extração das métricas
+- **Grafana**: dashboards e gráficos
 
-**Hardware fixo por contêiner**
+**Hardware fixo**
+Mesmos recursos por contâiner
 
 ---
 
@@ -192,7 +161,6 @@ Souvatzidaki et al., 2025
 
 - Pós-quântico igual ou mais rápido nos três desafios.
 - Em nenhum cenário o pós-quântico consumiu mais CPU.
-- Única exceção: assinatura ECDSA no nível 1, 2,7× mais rápida que a do DSS.
 
 | Desafio         | Clássico |       Tempo | Pós-quântico | Tempo |
 | --------------- | -------- | ----------: | ------------ | ----: |
@@ -207,8 +175,8 @@ Souvatzidaki et al., 2025
 ## ECDSA vs DSS
 
 - DSS ~3,8× mais rápido no ciclo completo, com memória equivalente.
-- Verificação 3,0×, 16,8× e 8,8× mais rápida nos níveis 1, 3 e 5.
-- Nível 1: ECDSA assina 2,7× mais rápido (35,83 µs contra 96,36 µs), mas o ciclo empata (48 s contra 41 s).
+- Verificação 3,0×, 16,8× e 8,8× mais rápida nos 3 níveis.
+- Nível 1: ECDSA assina 2,7× mais rápido (35,83 µs contra 96,36 µs).
 - ECDSA cresce ~7,4× do nível 1 ao 5; DSS, ~2,3×.
 
 | Métrica (nível 5)    |     ECDSA |        DSS |
@@ -219,8 +187,6 @@ Souvatzidaki et al., 2025
 | Geração de chave     | 254.67 µs |   88.48 µs |
 | Assinatura           | 391.24 µs |  189.50 µs |
 | Verificação          | 753.88 µs |   85.61 µs |
-
-
 
 ---
 
@@ -243,8 +209,6 @@ Souvatzidaki et al., 2025
 | Desencapsulamento      | 475.59 µs | 148.59 µs |
 | Cifragem / decifragem  | 2.50 / 2.08 µs | 1.45 / 1.50 µs |
 
-
-
 ---
 
 <!-- _Resultados_ -->
@@ -253,8 +217,8 @@ Souvatzidaki et al., 2025
 
 - Maior vantagem do estudo: KEM 12×, 105× e 33× mais rápido nos níveis 1, 3 e 5.
 - Nível 5: keygen ~11×, encapsulamento ~19× e desencapsulamento ~17× mais rápidos.
-- As três operações do KEM custam o mesmo (~23 a 28 µs); no ECDH dependem de multiplicação escalar.
-- Contrapartida: chave pública ~12× maior — custo de tráfego que o benchmark não mede.
+- As três operações do KEM custam o mesmo (~23 a 28 µs).
+- Contrapartida: chave pública ~12× maior.
 
 | Métrica (nível 5)  |     ECDH |     KEM |
 | ------------------ | -------: | ------: |
@@ -265,8 +229,6 @@ Souvatzidaki et al., 2025
 | Encapsulamento     | 460.53 µs | 24.20 µs |
 | Desencapsulamento  | 459.77 µs | 27.57 µs |
 
-
-
 ---
 
 <!-- _Resultados_ -->
@@ -276,14 +238,7 @@ Souvatzidaki et al., 2025
 - Ganho vem da implementação: os três clássicos foram mais lentos no nível 3 que no 5 (curva P-384 sem otimização no OpenSSL).
 - Níveis 1 e 5 comparam melhor; benchmark de PQC deve ser lido junto da implementação.
 - A vantagem sai do processador e vai para armazenamento e transmissão.
-- Rotação frequente de chaves inverteria o resultado do McEliece.
 - CPU isolada engana em cargas curtas: as execuções do KEM duraram de 8 a 18 s.
-
-| Desafio         | Ganho no nível 5    | Custo deslocado         |
-| --------------- | ------------------- | ----------------------- |
-| Assinatura      | 3,8× (DSS)          | Chave ~20× maior        |
-| Troca de chaves | 33× (KEM, 12–105×)  | Chave pública ~12× maior |
-| Cifração        | 9,5× (McEliece)     | Chave de até ~1,29 MiB  |
 
 ---
 
@@ -295,12 +250,6 @@ Souvatzidaki et al., 2025
 | --- | --- |
 | Custo computacional | Preparada em processamento; parcial em armazenamento, banda e maturidade |
 | Eficiência no uso cotidiano | Sim, com ressalvas que dependem do desafio e do parâmetro |
-
-250 mil ciclos por desafio, níveis 1, 3 e 5, contêineres idênticos.
-
-- Pós-quânticos mais rápidos nos três desafios no ciclo completo.
-- Ganho desloca o custo para chaves e textos cifrados maiores.
-- Única vantagem clássica: assinatura ECDSA no nível 1.
 
 ---
 
@@ -330,7 +279,9 @@ Souvatzidaki et al., 2025
 | Algoritmos | HQC, SLH-DSA e Falcon |
 | Plataformas | ARM e IoT de baixo consumo |
 | Métricas | Energia, tráfego e latência de handshake em TLS |
-| Reprodutibilidade | Código e instrumentação por etapa já disponíveis |
+| implementações |Comparar com outras bibliotecas e arquiteturas |
 
-- Comparar com outras bibliotecas e arquiteturas, além das implementações de referência.
-- Ir além do hardware único usado neste estudo.
+---
+
+## Principais Referências
+
