@@ -755,3 +755,23 @@
 .reveal .progress {
   display: none;
 }
+
+/* ---------- slides com imagem ---------- */
+
+.reveal section:has(img):not(:has(> ul)) img {
+  display: block;
+  height: 430px;
+  width: auto;
+  margin: 34px auto 0;
+}
+
+.reveal section:has(> ul) img {
+  float: left;
+  height: 420px;
+  width: auto;
+  margin: 6px 48px 24px 0;
+}
+
+.reveal section:has(> ul) ul {
+  margin-top: 6px;
+}

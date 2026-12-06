@@ -71,7 +71,7 @@ Sem os dados, não saberemos!
 
 ### Objetivos
 
-1. Qual é o custo computacional dos esquemas pós-quânticos frente aos equivalentes clássicos em hardware convencional? <!-- .element: class="fragment" -->
+1. Qual é o custo computacional dos esquemas pós-quânticos frente aos equivalentes clássicos em hardware convencional?
 2. Os algoritmos pós-quânticos são eficientes o bastante para o uso cotidiano? <!-- .element: class="fragment" -->
 
 ---
@@ -80,9 +80,9 @@ Sem os dados, não saberemos!
 
 ### Papel do NIST
 
-Desenvolvimento e padronização da PQC
+Estuda, desenvolve e padroniza a criptografia pós-quântica.
 
-<!-- Especificar os niveis -->
+Categoriza a proteção imposta pelos algoritmos em 5 níveis
 
 | Nível de Segurança | Referência |
 | :----------------: | :--------: |
@@ -96,9 +96,15 @@ Desenvolvimento e padronização da PQC
 
 ## Trabalhos Relacionados
 
-Implantação híbrida viável, com latência comparável à clássica.
+### Souvatzidaki et al., 2025
 
-Souvatzidaki et al., 2025
+Investiga o comportamento dos esquemas pós-quânticos em **protocolos de transporte seguros**.
+
+### HANNA et al., 2024;
+
+Avalia a viabilidade da criptografia pós-quântica em **dispositivos restritos**, como plataformas IoT.
+
+<!-- Os trabalhos existentes se concentram na análise de contextos específicos. Diferentemente dessas abordagens, este estudo avança ao realizar uma avaliação do desempenho em uso comum -->
 
 ---
 
@@ -119,7 +125,7 @@ Souvatzidaki et al., 2025
 - Escrito em C
 - Usa bibliotecas de referência
   - OpenSSL (Clássicos)
-  - Liboqs (Pós-Quânticos)
+  - Liboqs (Pós-quânticos)
 
 ---
 
@@ -152,7 +158,7 @@ Souvatzidaki et al., 2025
 
 ### 3) Seleção dos pares de algoritmos
 
-- O par de algoritmos resolvem o mesmo desafio. <!-- .element: class="fragment" -->
+- O par de algoritmos resolvem o mesmo desafio. 
 - Nível 1, 3 e 5 do NIST <!-- .element: class="fragment" -->
 - 250.000 repetições <!-- .element: class="fragment" -->
 
@@ -184,14 +190,67 @@ Mesmos recursos por contâiner
 
 ### Visão Geral
 
-- Pós-quântico igual ou mais rápido nos três desafios.
-- Em nenhum cenário o pós-quântico consumiu mais CPU.
+- Os algoritmos pós-quânticos consumiram tempo igual ou menor nos três desafios.
+- Em nenhum cenário o pós-quântico consumiu mais CPU. <!-- .element: class="fragment" -->
+- Consumo extremamente baixo e praticamente constante, em torno de 1 a 1,5 MiB para a maioria dos algoritmos. <!-- .element: class="fragment" -->
 
-| Desafio         | Clássico |      Tempo | Pós-quântico |      Tempo |
-| --------------- | -------- | ---------: | ------------ | ---------: |
-| Assinatura      | ECDSA    | 5 min 54 s | DSS          | 1 min 33 s |
-| Troca de chaves | ECDH     | 9 min 51 s | KEM          |       18 s |
-| Cifração        | ECIES    | 9 min 09 s | McEliece     |       58 s |
+**Execução dos Algoritmos no Nível 5.**
+
+<table>
+  <thead>
+    <tr>
+      <th rowspan="2">Métrica</th>
+      <th colspan="3">Clássico</th>
+      <th colspan="3">Pós-quântico</th>
+    </tr>
+    <tr>
+      <th>ECDSA</th>
+      <th>ECIES</th>
+      <th>ECDH</th>
+      <th>DSS</th>
+      <th>McEliece</th>
+      <th>KEM</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Tempo de Execução</td>
+      <td>05 min : 54 seg</td>
+      <td>09 min : 09 seg</td>
+      <td>09 min : 51 seg</td>
+      <td>01 min : 33 seg</td>
+      <td>00 min : 58 seg</td>
+      <td>00 min : 18 seg</td>
+    </tr>
+    <tr>
+      <td>Consumo Médio da CPU</td>
+      <td>86.7%</td>
+      <td>91.6%</td>
+      <td>90.5%</td>
+      <td>68.1%</td>
+      <td>54.1%</td>
+      <td>30.9%</td>
+    </tr>
+    <tr>
+      <td>Pico de Memória</td>
+      <td>1.49 MiB</td>
+      <td>1.56 MiB</td>
+      <td>1.51 MiB</td>
+      <td>1.50 MiB</td>
+      <td>3.90 MiB</td>
+      <td>1.50 MiB</td>
+    </tr>
+    <tr>
+      <td>Consumo Médio da Memória</td>
+      <td>1.34 MiB</td>
+      <td>1.38 MiB</td>
+      <td>1.35 MiB</td>
+      <td>1.39 MiB</td>
+      <td>3.15 MiB</td>
+      <td>1.19 MiB</td>
+    </tr>
+  </tbody>
+</table>
 
 ---
 
@@ -260,7 +319,7 @@ Mesmos recursos por contâiner
 
 ### Principais Resultados
 
-- Ganho vem da implementação: os três clássicos foram mais lentos no nível 3 que no 5 (curva P-384 sem otimização no OpenSSL). <!-- .element: class="fragment" -->
+- Ganho vem da implementação: os três clássicos foram mais lentos no nível 3 que no 5 (curva P-384 sem otimização no OpenSSL).
 - Níveis 1 e 5 comparam melhor; benchmark de PQC deve ser lido junto da implementação. <!-- .element: class="fragment" -->
 - A vantagem sai do processador e vai para armazenamento e transmissão. <!-- .element: class="fragment" -->
 - CPU isolada engana em cargas curtas: as execuções do KEM duraram de 8 a 18 s. <!-- .element: class="fragment" -->
