@@ -1,4 +1,4 @@
-# Criptografia pós-quântica: Impactos No Uso Comum
+# Criptografia Pós-Quântica: Impactos No Uso Comum
 
 PUC Minas - Instituto de Ciências Exatas e Informática
 
@@ -133,12 +133,14 @@ Avalia a viabilidade da criptografia pós-quântica em **dispositivos restritos*
 
 ### 1) Planejar as Métricas
 
+Representam os impactos e comportamentos dos algoritmos na máquina.
+
 | Indicador                | Unidade |
 | ------------------------ | ------: |
 | Tempo de execução        |       s |
 | Uso médio de CPU         |       % |
 | Uso médio de Memória RAM |     MiB |
-| Tempo por operação       |  s / op |
+| Tempo por operação (etapas do desafio)       |  s / op |
 
 ---
 
@@ -146,11 +148,13 @@ Avalia a viabilidade da criptografia pós-quântica em **dispositivos restritos*
 
 ### 2) Definir os Desafios
 
-| Desafio                 | Operações                            |
-| ----------------------- | ------------------------------------ |
-| Assinatura de mensagens | gerar chave → assinar → verificar    |
-| Troca de chaves         | gerar chaves → derivar segredo comum |
-| Cifração                | gerar chave → cifrar → decifrar      |
+Amplamente utilizados em sistemas reais.
+
+| Desafio         | Operações                                                                  |
+| --------------- | -------------------------------------------------------------------------- |
+| Cifração        | keygen → encaps → kdf → encrypt → decaps → kdf → decrypt                   |
+| Assinatura      | keygen → sign → verify                                                     |
+| Troca de chave  | keygen → encaps → decaps                                                   |
 
 ---
 
@@ -158,9 +162,9 @@ Avalia a viabilidade da criptografia pós-quântica em **dispositivos restritos*
 
 ### 3) Seleção dos pares de algoritmos
 
-- O par de algoritmos resolvem o mesmo desafio. 
-- Nível 1, 3 e 5 do NIST <!-- .element: class="fragment" -->
-- 250.000 repetições <!-- .element: class="fragment" -->
+- Resolvem o mesmo desafio. 
+- Implementados nos niveis 1, 3 e 5 do NIST. <!-- .element: class="fragment" -->
+- Submetidos a 250.000 repetições. <!-- .element: class="fragment" -->
 
 | Desafio         | Tradicional (OpenSSL) | Pós-quântico (liboqs) |
 | --------------- | --------------------- | --------------------- |
@@ -176,13 +180,14 @@ Avalia a viabilidade da criptografia pós-quântica em **dispositivos restritos*
 
 Testes isolados e monitorados
 
-- **Docker**: Ambiente isolado de execução
-- **cAdvisor**: coleta de uso de recursos
-- **Prometheus**: extração das métricas
-- **Grafana**: dashboards e gráficos
-
-**Hardware fixo**
 Mesmos recursos por contâiner
+
+| Ferramenta | Função                        |
+| ---------- | ----------------------------- |
+| Docker     | Ambiente isolado de execução  |
+| cAdvisor   | Coleta de uso de recursos     |
+| Prometheus | Extração das métricas         |
+| Grafana    | Dashboards e gráficos         |
 
 ---
 
@@ -190,9 +195,11 @@ Mesmos recursos por contâiner
 
 ### Visão Geral
 
-- Os algoritmos pós-quânticos consumiram tempo igual ou menor nos três desafios.
-- Em nenhum cenário o pós-quântico consumiu mais CPU. <!-- .element: class="fragment" -->
-- Consumo extremamente baixo e praticamente constante, em torno de 1 a 1,5 MiB para a maioria dos algoritmos. <!-- .element: class="fragment" -->
+Nos três desafios e nos três níveis:
+
+- O pós-quântico terminou antes do clássico. <!-- .element: class="fragment" -->
+- O pós-quântico consumiu menos CPU que o clássico<!-- .element: class="fragment" -->
+- Todos consumiram memória RAM praticamente constante (~1–1,5 MiB), exceto o McEliece. <!-- .element: class="fragment" -->
 
 **Execução dos Algoritmos no Nível 5.**
 
@@ -232,15 +239,6 @@ Mesmos recursos por contâiner
       <td>30.9%</td>
     </tr>
     <tr>
-      <td>Pico de Memória</td>
-      <td>1.49 MiB</td>
-      <td>1.56 MiB</td>
-      <td>1.51 MiB</td>
-      <td>1.50 MiB</td>
-      <td>3.90 MiB</td>
-      <td>1.50 MiB</td>
-    </tr>
-    <tr>
       <td>Consumo Médio da Memória</td>
       <td>1.34 MiB</td>
       <td>1.38 MiB</td>
@@ -256,34 +254,17 @@ Mesmos recursos por contâiner
 
 ## Resultados
 
-### ECDSA vs DSS
-
-- DSS ~3,8× mais rápido no ciclo completo, com memória equivalente.
-- Verificação 3,0×, 16,8× e 8,8× mais rápida nos 3 níveis.
-- Nível 1: ECDSA assina 2,7× mais rápido (35,83 µs contra 96,36 µs).
-- ECDSA cresce ~7,4× do nível 1 ao 5; DSS, ~2,3×.
-
-| Métrica (nível 5)    |      ECDSA |        DSS |
-| -------------------- | ---------: | ---------: |
-| Tempo total          | 5 min 54 s | 1 min 33 s |
-| Consumo médio de CPU |      86.7% |      68.1% |
-| Consumo médio de RAM |   1.34 MiB |   1.39 MiB |
-| Geração de chave     |  254.67 µs |   88.48 µs |
-| Assinatura           |  391.24 µs |  189.50 µs |
-| Verificação          |  753.88 µs |   85.61 µs |
-
----
-
-## Resultados
-
 ### ECIES vs McEliece
 
+- McEliece varia consumo de RAM por nível.
 - McEliece ~9,5× mais rápido no total: ~89,4% menos tempo de CPU.
 - Keygen custa 204,37 ms, mas responde por só 0,17% a 0,35% do ciclo (chave gerada uma vez).
 - Memória média 3,15 MiB contra 1,38 MiB; chave chega a ~1,29 MiB (133 B no ECIES).
 - O preço da resistência quântica está em gerar, armazenar e transmitir chaves, não em cifrar.
 
-| Métrica (nível 5)     |          ECIES |       McEliece |
+![](assets/img/ecies-mcelice.png)
+
+<!-- | Métrica (nível 5)     |          ECIES |       McEliece |
 | --------------------- | -------------: | -------------: |
 | Tempo total           |     9 min 09 s |           58 s |
 | Consumo médio de CPU  |          91.6% |          54.1% |
@@ -291,7 +272,29 @@ Mesmos recursos por contâiner
 | Geração de chave      |      263.08 µs |      204.37 ms |
 | Encapsulamento        |      475.96 µs |       78.14 µs |
 | Desencapsulamento     |      475.59 µs |      148.59 µs |
-| Cifragem / decifragem | 2.50 / 2.08 µs | 1.45 / 1.50 µs |
+| Cifragem / decifragem | 2.50 / 2.08 µs | 1.45 / 1.50 µs | -->
+
+---
+
+## Resultados
+
+### ECDSA vs DSS
+
+- DSS ~3,8× mais rápido no ciclo completo, com memória equivalente.
+- Verificação 3,0×, 16,8× e 8,8× mais rápida nos 3 níveis.
+- Nível 1: ECDSA assina 2,7× mais rápido (35,83 µs contra 96,36 µs).
+- ECDSA cresce ~7,4× do nível 1 ao 5; DSS, ~2,3×.
+
+![](assets/img/dss-ecdsa.png)
+
+<!-- | Métrica (nível 5)    |      ECDSA |        DSS |
+| -------------------- | ---------: | ---------: |
+| Tempo total          | 5 min 54 s | 1 min 33 s |
+| Consumo médio de CPU |      86.7% |      68.1% |
+| Consumo médio de RAM |   1.34 MiB |   1.39 MiB |
+| Geração de chave     |  254.67 µs |   88.48 µs |
+| Assinatura           |  391.24 µs |  189.50 µs |
+| Verificação          |  753.88 µs |   85.61 µs | -->
 
 ---
 
@@ -304,14 +307,16 @@ Mesmos recursos por contâiner
 - As três operações do KEM custam o mesmo (~23 a 28 µs).
 - Contrapartida: chave pública ~12× maior.
 
-| Métrica (nível 5)    |       ECDH |      KEM |
+![](assets/img/ecdh-kem.png)
+
+<!-- | Métrica (nível 5)    |       ECDH |      KEM |
 | -------------------- | ---------: | -------: |
 | Tempo total          | 9 min 51 s |     18 s |
 | Consumo médio de CPU |      90.5% |    30.9% |
 | Consumo médio de RAM |   1.35 MiB | 1.19 MiB |
 | Geração de chave     |  251.21 µs | 22.68 µs |
 | Encapsulamento       |  460.53 µs | 24.20 µs |
-| Desencapsulamento    |  459.77 µs | 27.57 µs |
+| Desencapsulamento    |  459.77 µs | 27.57 µs | -->
 
 ---
 
@@ -343,7 +348,7 @@ Mesmos recursos por contâiner
 
 Migração viável, mas como projeto de engenharia
 
-- Elevar o nível de segurança não implica necessáriamente em maior custo; <!-- .element: class="fragment" -->
+- Elevar o nível de segurança não implica necessáriamente em maior custo;
 - Não tratar como troca de biblioteca, pois exige planejamento, medição e validação; <!-- .element: class="fragment" -->
 - Dimensionar orçamento de armazenamento para chaves e textos cifrados maiores. <!-- .element: class="fragment" -->
 
