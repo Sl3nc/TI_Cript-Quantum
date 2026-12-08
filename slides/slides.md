@@ -187,12 +187,11 @@ Mesmos recursos por contêiner
 
 ### Visão Geral
 
-Nos três desafios e nos três níveis:
+Nos três desafios e nos três níveis, o pós-quântico:
 
 <ul>
-<li class="fragment" data-fragment-index="1">O pós-quântico terminou antes do clássico.</li>
-<li class="fragment" data-fragment-index="2">O pós-quântico consumiu menos CPU que o clássico.</li>
-<li class="fragment" data-fragment-index="3">Todos consumiram memória RAM praticamente constante (~1–1,5 MiB), exceto o McEliece.</li>
+<li class="fragment" data-fragment-index="1">Possui menor tempo de execução.</li>
+<li class="fragment" data-fragment-index="2">Variou mais o consumo de memória RAM.</li>
 </ul>
 
 **Execução dos Algoritmos no Nível 5.**
@@ -224,22 +223,22 @@ Nos três desafios e nos três níveis:
       <td>00 min : 18 seg</td>
     </tr>
     <tr class="fragment" data-fragment-index="2">
-      <td>Consumo Médio da CPU</td>
-      <td>86.7%</td>
-      <td>91.6%</td>
-      <td>90.5%</td>
-      <td>68.1%</td>
-      <td>54.1%</td>
-      <td>30.9%</td>
-    </tr>
-    <tr class="fragment" data-fragment-index="3">
       <td>Consumo Médio da Memória</td>
-      <td>1.34 MiB</td>
-      <td>1.38 MiB</td>
-      <td>1.35 MiB</td>
-      <td>1.39 MiB</td>
-      <td class="outlier">3.15 MiB</td>
-      <td>1.19 MiB</td>
+      <td>1,34 MiB</td>
+      <td>1,38 MiB</td>
+      <td>1,35 MiB</td>
+      <td>1,39 MiB</td>
+      <td class="outlier">3,15 MiB</td>
+      <td>1,19 MiB</td>
+    </tr>
+    <tr>
+      <td>Consumo Médio da CPU</td>
+      <td>86,7%</td>
+      <td>91,6%</td>
+      <td>90,5%</td>
+      <td>68,1%</td>
+      <td>54,1%</td>
+      <td>30,9%</td>
     </tr>
   </tbody>
 </table>
@@ -258,8 +257,12 @@ Nos três desafios e nos três níveis:
 
 <div class="claims-stage claims-stage-wide">
 <div class="stage-base">
-<div class="crop crop-left">
-<img src="assets/img/ecies-mcelice.png" alt="Ocupação de CPU dos algoritmos ECIES e McEliece no nível 5">
+<p class="col-label">Tempo total · nível 5 · 250 mil ciclos</p>
+<div class="chart">
+<div class="bars">
+<div class="bar-line"><span class="bar-algo classic">ECIES</span><span class="bar-track"><span class="bar-fill classic" style="width:100%"></span></span><span class="bar-value">9 min 09 s</span></div>
+<div class="bar-line"><span class="bar-algo pq">McEliece</span><span class="bar-track"><span class="bar-fill pq" style="width:10.6%"></span></span><span class="bar-value">58 s</span></div>
+</div>
 </div>
 </div>
 <div class="fragment" data-fragment-index="1">
@@ -319,8 +322,8 @@ Nos três desafios e nos três níveis:
 
 <ul class="claims-wide-list">
 <li>DSS mais rápido em 8 das 9 operações, nos três níveis.</li>
-<li class="fragment" data-fragment-index="1">Quanto maior o nível, maior a vantagem do DSS.</li>
-<li class="fragment" data-fragment-index="2">O nível 3 do ECDSA é 2× mais lento que seu nível 5.</li>
+<li class="fragment" data-fragment-index="1">O nível 3 do ECDSA é 2× mais lento que seu nível 5.</li>
+<li class="fragment" data-fragment-index="2">O preço: a chave pública do DSS é 19,5× maior que a do ECDSA.</li>
 </ul>
 
 <div class="claims-stage claims-stage-wide">
@@ -339,23 +342,6 @@ Nos três desafios e nos três níveis:
 <p class="claims-note">A única derrota do DSS é a assinatura no nível 1.</p>
 </div>
 <div class="fragment" data-fragment-index="1">
-<p class="col-label">Razão de tempo no ciclo completo, por nível</p>
-<div class="chart chart-single">
-<div class="chart-row">
-<div class="chart-label"><strong>Nível 1</strong><span>48 s × 41 s</span></div>
-<div class="bars"><div class="bar-line"><span class="bar-track"><span class="bar-fill pq" style="width:10%"></span></span><span class="bar-value">1,2×</span></div></div>
-</div>
-<div class="chart-row">
-<div class="chart-label"><strong>Nível 3</strong><span>12 min 40 s × 1 min 05 s</span></div>
-<div class="bars"><div class="bar-line"><span class="bar-track"><span class="bar-fill pq" style="width:100%"></span></span><span class="bar-value">11,7×</span></div></div>
-</div>
-<div class="chart-row">
-<div class="chart-label"><strong>Nível 5</strong><span>5 min 54 s × 1 min 33 s</span></div>
-<div class="bars"><div class="bar-line"><span class="bar-track"><span class="bar-fill pq" style="width:32%"></span></span><span class="bar-value">3,8×</span></div></div>
-</div>
-</div>
-</div>
-<div class="fragment" data-fragment-index="2">
 <p class="col-label">Tempo total por nível</p>
 <div class="chart">
 <div class="chart-row">
@@ -381,6 +367,16 @@ Nos três desafios e nos três níveis:
 </div>
 </div>
 </div>
+<div class="fragment" data-fragment-index="2">
+<p class="col-label">Chave pública · nível 5</p>
+<div class="chart">
+<div class="bars">
+<div class="bar-line"><span class="bar-algo classic">ECDSA</span><span class="bar-track"><span class="bar-fill classic" style="width:5%"></span></span><span class="bar-value">133 B</span></div>
+<div class="bar-line"><span class="bar-algo pq">DSS</span><span class="bar-track"><span class="bar-fill pq" style="width:100%"></span></span><span class="bar-value">2.592 B</span></div>
+</div>
+</div>
+<p class="claims-note">Único ponto em que o DSS perde para o ECDSA.</p>
+</div>
 </div>
 
 <!-- | Métrica (nível 5)    |      ECDSA |        DSS |
@@ -400,7 +396,7 @@ Nos três desafios e nos três níveis:
 
 <ul class="claims-wide-list">
 <li>As três operações do KEM têm custo aproximado.</li>
-<li class="fragment" data-fragment-index="1">O KEM cresce linearmente com a chave (2,1×).</li>
+<li class="fragment" data-fragment-index="1">O KEM cresce linearmente com a chave.</li>
 <li class="fragment" data-fragment-index="2">Pequeno tempo de execução do KEM dificulta a medição.</li>
 </ul>
 
@@ -467,7 +463,7 @@ Nos três desafios e nos três níveis:
 <ul>
 <li><strong>A principal desvantagem dos pós-quânticos está no tamanho da chave:</strong> <em>19,5× / 11,8× / 10.209×</em></li>
 <li class="fragment" data-fragment-index="1"><strong>Diferentes escalonamentos:</strong> <em>tempo de execução dos pós-quânticos cresce ~2× do nível 1 ao 5, clássicos ~6×.</em></li>
-<li class="fragment" data-fragment-index="2"><strong>O custo do algoritmo aparece no tempo por operação:</strong> <em>a ocupação média de CPU varia com a duração da carga.</em></li>
+<li class="fragment" data-fragment-index="2"><strong>O custo do algoritmo aparece no tempo por operação:</strong> <em>o consumo médio de CPU varia com a duração da carga.</em></li>
 <li class="fragment" data-fragment-index="3"><strong>Impactos da implementação:</strong> <em>os três clássicos foram mais lentos no nível 3 que no 5 (curva P-384 sem otimização no OpenSSL).</em></li> 
 </ul>
 
@@ -515,20 +511,55 @@ Nos três desafios e nos três níveis:
 </div>
 </div>
 <div class="fragment" data-fragment-index="2">
-<p class="col-label">Nível 5 · ordenado por duração</p>
-<table>
-<thead>
-<tr><th>Algoritmo</th><th>Duração</th><th>CPU média</th></tr>
-</thead>
-<tbody>
-<tr><td>KEM</td><td>18 s</td><td>30,9%</td></tr>
-<tr><td>McEliece</td><td>58 s</td><td>54,1%</td></tr>
-<tr><td>DSS</td><td>1 min 33 s</td><td>68,1%</td></tr>
-<tr><td>ECDSA</td><td>5 min 54 s</td><td>86,7%</td></tr>
-<tr><td>ECIES</td><td>9 min 09 s</td><td>91,6%</td></tr>
-<tr><td>ECDH</td><td>9 min 51 s</td><td>90,5%</td></tr>
-</tbody>
-</table>
+<p class="col-label">18 execuções · duração × CPU média</p>
+<div class="scatter">
+<svg viewBox="0 0 1000 470" role="img" aria-label="Duração da execução contra ocupação média de CPU, nas 18 execuções">
+<g font-size="26" fill="#46536a">
+<line x1="80" y1="360.0" x2="950" y2="360.0" stroke="#d9d5cd" stroke-width="1"/>
+<text x="64" y="369.0" text-anchor="end">0%</text>
+<line x1="80" y1="281.0" x2="950" y2="281.0" stroke="#d9d5cd" stroke-width="1"/>
+<text x="64" y="290.0" text-anchor="end">25%</text>
+<line x1="80" y1="202.0" x2="950" y2="202.0" stroke="#d9d5cd" stroke-width="1"/>
+<text x="64" y="211.0" text-anchor="end">50%</text>
+<line x1="80" y1="123.0" x2="950" y2="123.0" stroke="#d9d5cd" stroke-width="1"/>
+<text x="64" y="132.0" text-anchor="end">75%</text>
+<line x1="80" y1="44.0" x2="950" y2="44.0" stroke="#d9d5cd" stroke-width="1"/>
+<text x="64" y="53.0" text-anchor="end">100%</text>
+<line x1="117.8" y1="44" x2="117.8" y2="360" stroke="#e3ddd2" stroke-width="1" stroke-dasharray="5 7"/>
+<text x="117.8" y="396" text-anchor="middle">10 s</text>
+<line x1="421.2" y1="44" x2="421.2" y2="360" stroke="#e3ddd2" stroke-width="1" stroke-dasharray="5 7"/>
+<text x="421.2" y="396" text-anchor="middle">1 min</text>
+<line x1="811.1" y1="44" x2="811.1" y2="360" stroke="#e3ddd2" stroke-width="1" stroke-dasharray="5 7"/>
+<text x="811.1" y="396" text-anchor="middle">10 min</text>
+</g>
+<circle cx="383.4" cy="186.2" r="9" fill="#1f5f8b" stroke="#fbf7f0" stroke-width="2"/>
+<circle cx="851.1" cy="71.8" r="9" fill="#1f5f8b" stroke="#fbf7f0" stroke-width="2"/>
+<circle cx="721.7" cy="86.0" r="9" fill="#1f5f8b" stroke="#fbf7f0" stroke-width="2"/>
+<circle cx="497.2" cy="154.0" r="9" fill="#1f5f8b" stroke="#fbf7f0" stroke-width="2"/>
+<circle cx="919.0" cy="59.8" r="9" fill="#1f5f8b" stroke="#fbf7f0" stroke-width="2"/>
+<circle cx="796.0" cy="70.5" r="9" fill="#1f5f8b" stroke="#fbf7f0" stroke-width="2"/>
+<circle cx="506.0" cy="169.1" r="9" fill="#1f5f8b" stroke="#fbf7f0" stroke-width="2"/>
+<circle cx="950.0" cy="60.4" r="9" fill="#1f5f8b" stroke="#fbf7f0" stroke-width="2"/>
+<circle cx="808.5" cy="74.0" r="9" fill="#1f5f8b" stroke="#fbf7f0" stroke-width="2"/>
+<circle cx="356.7" cy="210.8" r="9" fill="#b4651b" stroke="#fbf7f0" stroke-width="2"/>
+<circle cx="434.7" cy="185.9" r="9" fill="#b4651b" stroke="#fbf7f0" stroke-width="2"/>
+<circle cx="495.4" cy="144.8" r="9" fill="#b4651b" stroke="#fbf7f0" stroke-width="2"/>
+<circle cx="303.8" cy="237.1" r="9" fill="#b4651b" stroke="#fbf7f0" stroke-width="2"/>
+<circle cx="372.5" cy="208.6" r="9" fill="#b4651b" stroke="#fbf7f0" stroke-width="2"/>
+<circle cx="415.4" cy="189.0" r="9" fill="#b4651b" stroke="#fbf7f0" stroke-width="2"/>
+<circle cx="80.0" cy="308.5" r="9" fill="#b4651b" stroke="#fbf7f0" stroke-width="2"/>
+<circle cx="162.2" cy="308.2" r="9" fill="#b4651b" stroke="#fbf7f0" stroke-width="2"/>
+<circle cx="217.3" cy="262.4" r="9" fill="#b4651b" stroke="#fbf7f0" stroke-width="2"/>
+<g font-size="26" fill="#12263f">
+</g>
+<g font-size="25" fill="#46536a">
+<circle cx="89" cy="20" r="9" fill="#1f5f8b"/>
+<text x="106" y="29">clássico</text>
+<circle cx="270" cy="20" r="9" fill="#b4651b"/>
+<text x="287" y="29">pós-quântico</text>
+<text x="515.0" y="440" text-anchor="middle">duração da execução (escala log)</text>
+</g></svg>
+</div>
 </div>
 <div class="fragment" data-fragment-index="3">
 <p class="col-label">Geração de chave · operação de curva</p>

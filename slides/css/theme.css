@@ -89,7 +89,10 @@
 /* ---------- tabelas ---------- */
 
 .reveal table {
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
+  border-top: 1px solid var(--line-strong);
+  border-left: 1px solid var(--line-strong);
   margin: 0;
   font-size: 17px;
   width: 100%;
@@ -101,12 +104,14 @@
   font-weight: 700;
   text-align: left;
   padding: 9px 12px;
-  border: 1px solid var(--line-strong);
+  border-right: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--line-strong);
 }
 
 .reveal table td {
   padding: 9px 12px;
-  border: 1px solid var(--line-strong);
+  border-right: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--line-strong);
   background: var(--cream-soft);
   color: var(--ink);
 }
@@ -434,6 +439,13 @@
 
 .claims-stage .chart {
   margin-top: 12px;
+}
+
+.claims-stage .scatter svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 8px;
 }
 
 .claims-stage .chart-row {
