@@ -19,7 +19,7 @@ Orientador:
 
 ## Introdução
 
-"Especialistas preveem que **computadores quânticos** capazes de **quebrar as criptografia atuais** poderão surgir dentro de **uma década**, ameaçando a segurança e a privacidade de indivíduos, organizações e nações."
+"Especialistas preveem que **computadores quânticos** capazes de **quebrar as criptografias atuais** poderão surgir dentro de **uma década**, ameaçando a segurança e a privacidade de indivíduos, organizações e nações."
 
 > Laurie Locascio, diretora do NIST (tradução adaptada). [Fonte: _The Record_](https://therecord.media/nist-selects-first-group-of-quantum-resistant-encryption-tools) <citation src="1"></citation>
 
@@ -51,28 +51,18 @@ Executada em computadores comuns.
 
 ## Introdução
 
-### Problema
+### Justificativa
 
-Considerando essa eminente migração, quais são os impactos dela no uso comum?
+Considerando essa eminente adoção da criptografia pós-quântica, **quais são os impactos dela no uso comum?**
 
 Sem os dados, não saberemos!
 
-- Seu computador pessoal ficará mais lento?
-
-- Precisará investir em mais armazenamento?
-
-- Enviar e-mails e mensagens irá demorar mais?
-
 <!-- Destacar a falta de dados para conhecer como sera esse impacto? -->
-
----
-
-## Introdução
 
 ### Objetivos
 
-1. Qual é o custo computacional dos esquemas pós-quânticos frente aos equivalentes clássicos em hardware convencional?
-2. Os algoritmos pós-quânticos são eficientes o bastante para o uso cotidiano?
+1. Qual é o **custo computacional** dos esquemas pós-quânticos frente aos equivalentes clássicos **em hardware convencional**?
+2. Os algoritmos pós-quânticos **são eficientes** o bastante para o uso cotidiano?
 
 ---
 
@@ -82,15 +72,15 @@ Sem os dados, não saberemos!
 
 Estuda, desenvolve e padroniza a criptografia pós-quântica.
 
-Categoriza a proteção imposta pelos algoritmos em 5 níveis
+Categoriza em 5 níveis a proteção imposta pelos algoritmos:
 
-| Nível de Segurança | Referência |
-| :----------------: | :--------: |
-|      Nível 1       |  AES-128   |
-|      Nível 2       |  SHA-256   |
-|      Nível 3       |  AES-192   |
-|      Nível 4       |  SHA-384   |
-|      Nível 5       |  AES-256   |
+| Nível de Segurança | Algoritmo de Referência |
+| :----------------: | :---------------------: |
+|      Nível 1       |         AES-128         |
+|      Nível 2       |         SHA-256         |
+|      Nível 3       |         AES-192         |
+|      Nível 4       |         SHA-384         |
+|      Nível 5       |         AES-256         |
 
 ---
 
@@ -112,7 +102,7 @@ Avalia a viabilidade da criptografia pós-quântica em **dispositivos restritos*
 
 ### Sequência de etapas
 
-![](<assets/img/M(2).png>)
+<img class="flow" src="assets/img/M(2).png" alt="Fluxograma da metodologia">
 
 ---
 
@@ -120,12 +110,22 @@ Avalia a viabilidade da criptografia pós-quântica em **dispositivos restritos*
 
 ### Benchmark
 
-![](<assets/img/M(2).png>)
-
-- Escrito em C
-- Usa bibliotecas de referência
-  - OpenSSL (Clássicos)
-  - Liboqs (Pós-quânticos)
+<div class="cols cols-bench">
+<div>
+<img class="flow" src="assets/img/M(2).png" alt="Fluxograma da metodologia">
+</div>
+<div>
+<ul>
+<li>Escrito em C</li>
+<li>Usa bibliotecas de referência
+<ul>
+<li>OpenSSL (Clássicos)</li>
+<li>Liboqs (Pós-quânticos)</li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
 
 ---
 
@@ -197,9 +197,11 @@ Mesmos recursos por contâiner
 
 Nos três desafios e nos três níveis:
 
-- O pós-quântico terminou antes do clássico. <!-- .element: class="fragment" -->
-- O pós-quântico consumiu menos CPU que o clássico<!-- .element: class="fragment" -->
-- Todos consumiram memória RAM praticamente constante (~1–1,5 MiB), exceto o McEliece. <!-- .element: class="fragment" -->
+<ul>
+<li class="fragment" data-fragment-index="1">O pós-quântico terminou antes do clássico.</li>
+<li class="fragment" data-fragment-index="2">O pós-quântico consumiu menos CPU que o clássico.</li>
+<li class="fragment" data-fragment-index="3">Todos consumiram memória RAM praticamente constante (~1–1,5 MiB), exceto o McEliece.</li>
+</ul>
 
 **Execução dos Algoritmos no Nível 5.**
 
@@ -220,7 +222,7 @@ Nos três desafios e nos três níveis:
     </tr>
   </thead>
   <tbody>
-    <tr>
+    <tr class="fragment" data-fragment-index="1">
       <td>Tempo de Execução</td>
       <td>05 min : 54 seg</td>
       <td>09 min : 09 seg</td>
@@ -229,7 +231,7 @@ Nos três desafios e nos três níveis:
       <td>00 min : 58 seg</td>
       <td>00 min : 18 seg</td>
     </tr>
-    <tr>
+    <tr class="fragment" data-fragment-index="2">
       <td>Consumo Médio da CPU</td>
       <td>86.7%</td>
       <td>91.6%</td>
@@ -238,13 +240,13 @@ Nos três desafios e nos três níveis:
       <td>54.1%</td>
       <td>30.9%</td>
     </tr>
-    <tr>
+    <tr class="fragment" data-fragment-index="3">
       <td>Consumo Médio da Memória</td>
       <td>1.34 MiB</td>
       <td>1.38 MiB</td>
       <td>1.35 MiB</td>
       <td>1.39 MiB</td>
-      <td>3.15 MiB</td>
+      <td class="outlier">3.15 MiB</td>
       <td>1.19 MiB</td>
     </tr>
   </tbody>
@@ -259,7 +261,6 @@ Nos três desafios e nos três níveis:
 - No nível 5, McEliece é ~9,5× mais rápido.
 - A geração de chaves do ECIES é ~10× menor.
 - Chave gerada uma vez é o mais próximo do uso real.
-- McEliece é o que mais varia consumo de RAM por nível.
 
 ![](assets/img/ecies-mcelice.png)
 
@@ -280,7 +281,6 @@ Nos três desafios e nos três níveis:
 ### **ECDSA** (_Clássico_) vs **DSS** (_Pós-Quântico_)
 
 - DSS mais rápido em 8 das 9 operações, nos três níveis.
-- No nível 1 o ECDSA assina 2,7× mais rápido.
 - Quanto maior o nível, maior a vantagem do DSS.
 - O nível 3 do ECDSA é 2× mais lento que seu nível 5.
 
@@ -302,9 +302,8 @@ Nos três desafios e nos três níveis:
 ### **ECDH** (_Clássico_) vs **KEM** (_Pós-Quântico_)
 
 - As três operações do KEM tem custo aproximado.
-- No ECDH, encapsular e desencapsular custam 1,8× o keygen.
 - O KEM cresce linearmente com a chave (2,1×).
-- Difícil medição do KEM pelo minúsculo tempo de execução
+- Pequeno tempo de execução do KEM dificulta a medição.
 
 ![](assets/img/ecdh-kem.png)
 
@@ -323,10 +322,103 @@ Nos três desafios e nos três níveis:
 
 ### Principais Resultados
 
-- **A principal desvantagem dos pós-quânticos está no tamanho da chave:** _12× / 19,5× / 10.2×_.
-- **Diferentes escalonamentos:** _tempo de execução dos pós-quânticos cresce ~2× do nível 1 ao 5, clássicos ~6×._ <!-- .element: class="fragment" -->
-- **CPU isolada engana em cargas curtas:** _as execuções do KEM duraram de 8 a 18 s._ <!-- .element: class="fragment" -->
-- **Impactos da implementação:** _os três clássicos foram mais lentos no nível 3 que no 5 (curva P-384 sem otimização no OpenSSL)._ <!-- .element: class="fragment" -->
+<div class="claims">
+<ul>
+<li class="fragment" data-fragment-index="1"><strong>A principal desvantagem dos pós-quânticos está no tamanho da chave:</strong> <em>19,5× / 11,8× / 10.209×</em></li>
+<li class="fragment" data-fragment-index="2"><strong>Diferentes escalonamentos:</strong> <em>tempo de execução dos pós-quânticos cresce ~2× do nível 1 ao 5, clássicos ~6×.</em></li>
+<li class="fragment" data-fragment-index="3"><strong>CPU isolada engana em cargas curtas:</strong> <em>as execuções do KEM duraram de 8 a 18 s.</em></li>
+<li class="fragment" data-fragment-index="4"><strong>Impactos da implementação:</strong> <em>os três clássicos foram mais lentos no nível 3 que no 5 (curva P-384 sem otimização no OpenSSL).</em></li> 
+</ul>
+
+<div class="claims-stage">
+<div class="fragment" data-fragment-index="1">
+<p class="col-label">Chave pública · nível 5</p>
+<table>
+<thead>
+<tr><th>Desafio</th><th>Clássico</th><th>Pós-quântico</th></tr>
+</thead>
+<tbody>
+<tr><td>Assinatura</td><td>ECDSA · 133 B</td><td>DSS · 2.592 B <span class="ratio">19,5×</span></td></tr>
+<tr><td>Troca de chaves</td><td>ECDH · 133 B</td><td>KEM · 1.568 B <span class="ratio">11,8×</span></td></tr>
+<tr><td>Cifração</td><td>ECIES · 133 B</td><td>McEliece · 1.357.824 B <span class="ratio">10.209×</span></td></tr>
+</tbody>
+</table>
+</div>
+<div class="fragment" data-fragment-index="2">
+<p class="col-label">Crescimento do tempo total · nível 1 → nível 5</p>
+<div class="chart chart-single">
+<div class="chart-row">
+<div class="chart-label"><strong>McEliece</strong><span>30 s → 58 s</span></div>
+<div class="bars"><div class="bar-line"><span class="bar-track"><span class="bar-fill pq" style="width:26%"></span></span><span class="bar-value">1,9×</span></div></div>
+</div>
+<div class="chart-row">
+<div class="chart-label"><strong>KEM</strong><span>8 s → 18 s</span></div>
+<div class="bars"><div class="bar-line"><span class="bar-track"><span class="bar-fill pq" style="width:31%"></span></span><span class="bar-value">2,3×</span></div></div>
+</div>
+<div class="chart-row">
+<div class="chart-label"><strong>DSS</strong><span>41 s → 93 s</span></div>
+<div class="bars"><div class="bar-line"><span class="bar-track"><span class="bar-fill pq" style="width:31%"></span></span><span class="bar-value">2,3×</span></div></div>
+</div>
+<div class="chart-row">
+<div class="chart-label"><strong>ECDSA</strong><span>48 s → 5 min 54 s</span></div>
+<div class="bars"><div class="bar-line"><span class="bar-track"><span class="bar-fill classic" style="width:100%"></span></span><span class="bar-value">7,4×</span></div></div>
+</div>
+<div class="chart-row">
+<div class="chart-label"><strong>ECIES</strong><span>1 min 34 s → 9 min 09 s</span></div>
+<div class="bars"><div class="bar-line"><span class="bar-track"><span class="bar-fill classic" style="width:79%"></span></span><span class="bar-value">5,8×</span></div></div>
+</div>
+<div class="chart-row">
+<div class="chart-label"><strong>ECDH</strong><span>1 min 39 s → 9 min 51 s</span></div>
+<div class="bars"><div class="bar-line"><span class="bar-track"><span class="bar-fill classic" style="width:81%"></span></span><span class="bar-value">6,0×</span></div></div>
+</div>
+</div>
+</div>
+<div class="fragment" data-fragment-index="3">
+<p class="col-label">Nível 5 · ordenado por duração</p>
+<table>
+<thead>
+<tr><th>Algoritmo</th><th>Duração</th><th>CPU média</th></tr>
+</thead>
+<tbody>
+<tr><td>KEM</td><td>18 s</td><td>30,9%</td></tr>
+<tr><td>McEliece</td><td>58 s</td><td>54,1%</td></tr>
+<tr><td>DSS</td><td>1 min 33 s</td><td>68,1%</td></tr>
+<tr><td>ECDSA</td><td>5 min 54 s</td><td>86,7%</td></tr>
+<tr><td>ECIES</td><td>9 min 09 s</td><td>91,6%</td></tr>
+<tr><td>ECDH</td><td>9 min 51 s</td><td>90,5%</td></tr>
+</tbody>
+</table>
+<p class="claims-note">A CPU reportada acompanha a duração da carga, não o custo por operação.</p>
+</div>
+<div class="fragment" data-fragment-index="4">
+<p class="col-label">Geração de chave · operação de curva</p>
+<div class="chart">
+<div class="chart-row">
+<div class="chart-label"><strong>ECDSA</strong><span>P-384 → P-521</span></div>
+<div class="bars">
+<div class="bar-line"><span class="bar-algo classic">N3</span><span class="bar-track"><span class="bar-fill classic" style="width:97%"></span></span><span class="bar-value">1,05 ms</span></div>
+<div class="bar-line"><span class="bar-algo classic">N5</span><span class="bar-track"><span class="bar-fill soft" style="width:24%"></span></span><span class="bar-value">255 µs</span></div>
+</div>
+</div>
+<div class="chart-row">
+<div class="chart-label"><strong>ECIES</strong><span>P-384 → P-521</span></div>
+<div class="bars">
+<div class="bar-line"><span class="bar-algo classic">N3</span><span class="bar-track"><span class="bar-fill classic" style="width:100%"></span></span><span class="bar-value">1,08 ms</span></div>
+<div class="bar-line"><span class="bar-algo classic">N5</span><span class="bar-track"><span class="bar-fill soft" style="width:24%"></span></span><span class="bar-value">263 µs</span></div>
+</div>
+</div>
+<div class="chart-row">
+<div class="chart-label"><strong>ECDH</strong><span>P-384 → P-521</span></div>
+<div class="bars">
+<div class="bar-line"><span class="bar-algo classic">N3</span><span class="bar-track"><span class="bar-fill classic" style="width:97%"></span></span><span class="bar-value">1,05 ms</span></div>
+<div class="bar-line"><span class="bar-algo classic">N5</span><span class="bar-track"><span class="bar-fill soft" style="width:23%"></span></span><span class="bar-value">251 µs</span></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+</div>
 
 ---
 
@@ -336,7 +428,7 @@ Nos três desafios e nos três níveis:
 
 #### Qual é o custo computacional dos esquemas pós-quânticos frente aos equivalentes clássicos em hardware convencional?
 
-Preparada em processamento; parcial em armazenamento
+Menor em processamento, maior em armazenamento.
 
 #### Os algoritmos pós-quânticos são eficientes o bastante para o uso cotidiano?
 
@@ -350,14 +442,13 @@ Sim, com ressalvas que dependem do desafio e do parâmetro
 
 Migração viável, mas como projeto de engenharia.
 
-- Elevar o nível de segurança não implica necessáriamente em maior custo.
-- Não é apenas uma troca de biblioteca, pois exige planejamento, medição e validação.
-- Dimensionar orçamento de armazenamento para chaves e textos cifrados maiores.
+- Elevar o nível de segurança **não implica necessáriamente** em maior custo.
+- **Não é apenas uma troca de biblioteca**: exige planejamento, medição e validação.
+- **Dimensionar o armazenamento** para chaves maiores.
 
-### Ressalvas
+### Ressalva
 
-- Ataques físicos, de canal lateral e de injeção de falhas continuam viáveis.
-- Contramedidas acrescentam custo que o benchmark não captura.
+- Ataques físicos, de canal lateral e de injeção de falhas **continuam viáveis**.
 
 ---
 

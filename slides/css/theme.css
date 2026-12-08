@@ -477,6 +477,30 @@
   color: var(--navy);
 }
 
+/* ---------- tabela com linha em destaque ---------- */
+
+.reveal .slides section tr.fragment {
+  visibility: visible;
+  opacity: 1;
+}
+
+.reveal .slides section tr.fragment td {
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.reveal .slides section tr.fragment.current-fragment td {
+  background: #f5e2c6;
+}
+
+.reveal .slides section tr.fragment.current-fragment td:first-child {
+  color: var(--orange);
+}
+
+.reveal .slides section tr.fragment.current-fragment td.outlier {
+  color: var(--orange);
+  font-weight: 700;
+}
+
 .reveal table + p {
   margin-top: 14px;
 }
@@ -765,6 +789,24 @@
   margin: 34px auto 0;
 }
 
+.reveal .slides section img.flow {
+  width: 100%;
+  max-width: 440px;
+  max-height: 460px;
+  margin: 30px auto 0;
+}
+
+.cols-bench {
+  grid-template-columns: 470px 1fr;
+  align-items: center;
+  margin-top: 20px;
+}
+
+.reveal .slides section .cols-bench img.flow {
+  margin: 0 auto;
+  max-height: 430px;
+}
+
 .reveal section:has(> ul) ul {
   margin-top: 6px;
 }
@@ -792,4 +834,73 @@
 
 .references li {
   margin-bottom: 7px;
+}
+
+/* ---------- resultados com visuais ---------- */
+
+.claims {
+  display: grid;
+  grid-template-columns: 470px 1fr;
+  gap: 44px;
+  align-items: start;
+}
+
+.claims ul {
+  display: block;
+  margin: 0;
+  padding-left: 20px;
+}
+
+.claims li {
+  font-size: 18px;
+  margin-bottom: 20px;
+}
+
+.claims li:last-child {
+  margin-bottom: 0;
+}
+
+.claims-stage {
+  position: relative;
+  height: 430px;
+}
+
+.claims-stage > .fragment {
+  position: absolute;
+  inset: 0;
+}
+
+.reveal .slides section .claims-stage > .fragment.visible:not(.current-fragment) {
+  opacity: 0;
+}
+
+.claims-stage .chart {
+  margin-top: 12px;
+}
+
+.claims-stage .chart-row {
+  padding: 9px 0;
+}
+
+.claims-stage .chart-single .bar-line {
+  grid-template-columns: 1fr 84px;
+}
+
+.claims-stage .bar-value {
+  font-variant-numeric: tabular-nums;
+}
+
+.claims-stage .ratio {
+  color: var(--orange);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.bar-fill.soft {
+  background: rgba(31, 95, 139, 0.35);
+}
+
+.claims-note {
+  font-size: 13px;
+  margin-top: 12px;
 }
