@@ -258,11 +258,56 @@ Nos três desafios e nos três níveis:
 
 ### **ECIES** (_Clássico_) vs **McEliece** (_Pós-Quântico_)
 
-- No nível 5, McEliece é ~9,5× mais rápido.
-- A geração de chaves do ECIES é ~10× menor.
-- Chave gerada uma vez é o mais próximo do uso real.
+<ul class="claims-wide-list">
+<li>No nível 5, McEliece é ~9,5× mais rápido.</li>
+<li class="fragment" data-fragment-index="1">A geração de chaves do McEliece é, em média, ~777× mais lento e ~2.2× maior.</li>
+<li class="fragment" data-fragment-index="2">Chave gerada uma vez é o mais próximo do uso real.</li>
+</ul>
 
-![](assets/img/ecies-mcelice.png)
+<div class="claims-stage claims-stage-wide">
+<div class="stage-base">
+<div class="crop crop-left">
+<img src="assets/img/ecies-mcelice.png" alt="Ocupação de CPU dos algoritmos ECIES e McEliece no nível 5">
+</div>
+</div>
+<div class="fragment" data-fragment-index="1">
+<div class="panel-split">
+<div>
+<p class="col-label">Geração de chave · nível 5</p>
+<table>
+<thead>
+<tr><th>Algoritmo</th><th>Tempo</th><th>Razão</th></tr>
+</thead>
+<tbody>
+<tr><td>ECIES</td><td>0,26 ms</td><td>1×</td></tr>
+<tr><td>McEliece</td><td>204,37 ms</td><td>777× mais lento</td></tr>
+</tbody>
+</table>
+<p class="claims-note">Única etapa em que o McEliece perde para o ECIES.</p>
+</div>
+<div class="crop crop-right">
+<img src="assets/img/ecies-mcelice.png" alt="Consumo de memória dos algoritmos ECIES e McEliece no nível 5">
+</div>
+</div>
+</div>
+<div class="fragment" data-fragment-index="2">
+<p class="col-label">Fração do ciclo gasta em geração de chave · McEliece</p>
+<div class="share-row">
+<span class="share-name">Chave uma vez</span>
+<div class="share"><span class="share-key" style="width:0.35%"></span><span class="share-ops"></span></div>
+<span class="share-val">0,35%</span>
+</div>
+<div class="share-row">
+<span class="share-name">Chave por mensagem</span>
+<div class="share"><span class="share-key" style="width:99.9%"></span><span class="share-ops"></span></div>
+<span class="share-val">99,9%</span>
+</div>
+<div class="share-legend">
+<span><i class="pq"></i>Geração de chave</span>
+<span><i class="soft"></i>Operações por mensagem</span>
+</div>
+</div>
+</div>
 
 <!-- | Métrica (nível 5)     |          ECIES |       McEliece |
 | --------------------- | -------------: | -------------: |
@@ -280,11 +325,71 @@ Nos três desafios e nos três níveis:
 
 ### **ECDSA** (_Clássico_) vs **DSS** (_Pós-Quântico_)
 
-- DSS mais rápido em 8 das 9 operações, nos três níveis.
-- Quanto maior o nível, maior a vantagem do DSS.
-- O nível 3 do ECDSA é 2× mais lento que seu nível 5.
+<ul class="claims-wide-list">
+<li>DSS mais rápido em 8 das 9 operações, nos três níveis.</li>
+<li class="fragment" data-fragment-index="1">Quanto maior o nível, maior a vantagem do DSS.</li>
+<li class="fragment" data-fragment-index="2">O nível 3 do ECDSA é 2× mais lento que seu nível 5.</li>
+</ul>
 
-![](assets/img/dss-ecdsa.png)
+<div class="claims-stage claims-stage-wide">
+<div class="stage-base">
+<p class="col-label">Vantagem do DSS por operação · 250 mil ciclos</p>
+<table>
+<thead>
+<tr><th>Operação</th><th>Nível 1</th><th>Nível 3</th><th>Nível 5</th></tr>
+</thead>
+<tbody>
+<tr><td>Geração de chave</td><td>1,3×</td><td>18,7×</td><td>2,9×</td></tr>
+<tr><td>Assinatura</td><td class="loss">ECDSA 2,7×</td><td>7,0×</td><td>2,1×</td></tr>
+<tr><td>Verificação</td><td>3,0×</td><td>16,8×</td><td>8,8×</td></tr>
+</tbody>
+</table>
+<p class="claims-note">A única derrota do DSS é a assinatura no nível 1.</p>
+</div>
+<div class="fragment" data-fragment-index="1">
+<p class="col-label">Razão de tempo no ciclo completo, por nível</p>
+<div class="chart chart-single">
+<div class="chart-row">
+<div class="chart-label"><strong>Nível 1</strong><span>48 s × 41 s</span></div>
+<div class="bars"><div class="bar-line"><span class="bar-track"><span class="bar-fill pq" style="width:10%"></span></span><span class="bar-value">1,2×</span></div></div>
+</div>
+<div class="chart-row">
+<div class="chart-label"><strong>Nível 3</strong><span>12 min 40 s × 1 min 05 s</span></div>
+<div class="bars"><div class="bar-line"><span class="bar-track"><span class="bar-fill pq" style="width:100%"></span></span><span class="bar-value">11,7×</span></div></div>
+</div>
+<div class="chart-row">
+<div class="chart-label"><strong>Nível 5</strong><span>5 min 54 s × 1 min 33 s</span></div>
+<div class="bars"><div class="bar-line"><span class="bar-track"><span class="bar-fill pq" style="width:32%"></span></span><span class="bar-value">3,8×</span></div></div>
+</div>
+</div>
+</div>
+<div class="fragment" data-fragment-index="2">
+<p class="col-label">Tempo total por nível</p>
+<div class="chart">
+<div class="chart-row">
+<div class="chart-label"><strong>Nível 1</strong></div>
+<div class="bars">
+<div class="bar-line"><span class="bar-algo classic">ECDSA</span><span class="bar-track"><span class="bar-fill classic" style="width:6%"></span></span><span class="bar-value">48 s</span></div>
+<div class="bar-line"><span class="bar-algo pq">DSS</span><span class="bar-track"><span class="bar-fill pq" style="width:5%"></span></span><span class="bar-value">41 s</span></div>
+</div>
+</div>
+<div class="chart-row">
+<div class="chart-label"><strong>Nível 3</strong></div>
+<div class="bars">
+<div class="bar-line"><span class="bar-algo classic">ECDSA</span><span class="bar-track"><span class="bar-fill classic" style="width:100%"></span></span><span class="bar-value">760 s</span></div>
+<div class="bar-line"><span class="bar-algo pq">DSS</span><span class="bar-track"><span class="bar-fill pq" style="width:9%"></span></span><span class="bar-value">65 s</span></div>
+</div>
+</div>
+<div class="chart-row">
+<div class="chart-label"><strong>Nível 5</strong></div>
+<div class="bars">
+<div class="bar-line"><span class="bar-algo classic">ECDSA</span><span class="bar-track"><span class="bar-fill classic" style="width:47%"></span></span><span class="bar-value">354 s</span></div>
+<div class="bar-line"><span class="bar-algo pq">DSS</span><span class="bar-track"><span class="bar-fill pq" style="width:12%"></span></span><span class="bar-value">93 s</span></div>
+</div>
+</div>
+</div>
+</div>
+</div>
 
 <!-- | Métrica (nível 5)    |      ECDSA |        DSS |
 | -------------------- | ---------: | ---------: |
@@ -301,11 +406,55 @@ Nos três desafios e nos três níveis:
 
 ### **ECDH** (_Clássico_) vs **KEM** (_Pós-Quântico_)
 
-- As três operações do KEM tem custo aproximado.
-- O KEM cresce linearmente com a chave (2,1×).
-- Pequeno tempo de execução do KEM dificulta a medição.
+<ul class="claims-wide-list">
+<li>As três operações do KEM têm custo aproximado.</li>
+<li class="fragment" data-fragment-index="1">O KEM cresce linearmente com a chave (2,1×).</li>
+<li class="fragment" data-fragment-index="2">Pequeno tempo de execução do KEM dificulta a medição.</li>
+</ul>
 
-![](assets/img/ecdh-kem.png)
+<div class="claims-stage claims-stage-wide">
+<div class="stage-base">
+<p class="col-label">Tempo por operação · nível 5 · 250 mil ciclos</p>
+<table>
+<thead>
+<tr><th>Operação</th><th>ECDH</th><th>KEM</th><th>Razão</th></tr>
+</thead>
+<tbody>
+<tr><td>Geração de chave</td><td>251,21 µs</td><td>22,68 µs</td><td>11,1×</td></tr>
+<tr><td>Encapsulamento</td><td>460,53 µs</td><td>24,20 µs</td><td>19,0×</td></tr>
+<tr><td>Desencapsulamento</td><td>459,77 µs</td><td>27,57 µs</td><td>16,7×</td></tr>
+</tbody>
+</table>
+<p class="claims-note">No ECDH, encapsular e desencapsular custam 1,8× a geração de chave; no KEM, as três custam o mesmo.</p>
+</div>
+<div class="fragment" data-fragment-index="1">
+<p class="col-label">Crescimento do nível 1 ao nível 5</p>
+<div class="chart chart-single">
+<div class="chart-row">
+<div class="chart-label"><strong>KEM · chave</strong><span>800 → 1.568 B</span></div>
+<div class="bars"><div class="bar-line"><span class="bar-track"><span class="bar-fill pq" style="width:32%"></span></span><span class="bar-value">2,0×</span></div></div>
+</div>
+<div class="chart-row">
+<div class="chart-label"><strong>KEM · operação</strong><span>10,80 → 22,68 µs</span></div>
+<div class="bars"><div class="bar-line"><span class="bar-track"><span class="bar-fill pq" style="width:34%"></span></span><span class="bar-value">2,1×</span></div></div>
+</div>
+<div class="chart-row">
+<div class="chart-label"><strong>ECDH · chave</strong><span>65 → 133 B</span></div>
+<div class="bars"><div class="bar-line"><span class="bar-track"><span class="bar-fill classic" style="width:34%"></span></span><span class="bar-value">2,0×</span></div></div>
+</div>
+<div class="chart-row">
+<div class="chart-label"><strong>ECDH · operação</strong><span>40,91 → 251,21 µs</span></div>
+<div class="bars"><div class="bar-line"><span class="bar-track"><span class="bar-fill classic" style="width:100%"></span></span><span class="bar-value">6,1×</span></div></div>
+</div>
+</div>
+</div>
+<div class="fragment" data-fragment-index="2">
+<div class="crop crop-left crop-ecdh">
+<img src="assets/img/ecdh-kem.png" alt="Ocupação de CPU dos algoritmos ECDH e KEM no nível 5">
+</div>
+<p class="claims-note note-under">O KEM executa em 18 s, com 30,9% de CPU média; o ECDH, em 9 min 51 s.</p>
+</div>
+</div>
 
 <!-- | Métrica (nível 5)    |       ECDH |      KEM |
 | -------------------- | ---------: | -------: |
@@ -324,14 +473,14 @@ Nos três desafios e nos três níveis:
 
 <div class="claims">
 <ul>
-<li class="fragment" data-fragment-index="1"><strong>A principal desvantagem dos pós-quânticos está no tamanho da chave:</strong> <em>19,5× / 11,8× / 10.209×</em></li>
-<li class="fragment" data-fragment-index="2"><strong>Diferentes escalonamentos:</strong> <em>tempo de execução dos pós-quânticos cresce ~2× do nível 1 ao 5, clássicos ~6×.</em></li>
-<li class="fragment" data-fragment-index="3"><strong>CPU isolada engana em cargas curtas:</strong> <em>as execuções do KEM duraram de 8 a 18 s.</em></li>
-<li class="fragment" data-fragment-index="4"><strong>Impactos da implementação:</strong> <em>os três clássicos foram mais lentos no nível 3 que no 5 (curva P-384 sem otimização no OpenSSL).</em></li> 
+<li><strong>A principal desvantagem dos pós-quânticos está no tamanho da chave:</strong> <em>19,5× / 11,8× / 10.209×</em></li>
+<li class="fragment" data-fragment-index="1"><strong>Diferentes escalonamentos:</strong> <em>tempo de execução dos pós-quânticos cresce ~2× do nível 1 ao 5, clássicos ~6×.</em></li>
+<li class="fragment" data-fragment-index="2"><strong>O custo do algoritmo aparece no tempo por operação:</strong> <em>a ocupação média de CPU varia com a duração da carga.</em></li>
+<li class="fragment" data-fragment-index="3"><strong>Impactos da implementação:</strong> <em>os três clássicos foram mais lentos no nível 3 que no 5 (curva P-384 sem otimização no OpenSSL).</em></li> 
 </ul>
 
 <div class="claims-stage">
-<div class="fragment" data-fragment-index="1">
+<div class="stage-base">
 <p class="col-label">Chave pública · nível 5</p>
 <table>
 <thead>
@@ -344,7 +493,7 @@ Nos três desafios e nos três níveis:
 </tbody>
 </table>
 </div>
-<div class="fragment" data-fragment-index="2">
+<div class="fragment" data-fragment-index="1">
 <p class="col-label">Crescimento do tempo total · nível 1 → nível 5</p>
 <div class="chart chart-single">
 <div class="chart-row">
@@ -373,7 +522,7 @@ Nos três desafios e nos três níveis:
 </div>
 </div>
 </div>
-<div class="fragment" data-fragment-index="3">
+<div class="fragment" data-fragment-index="2">
 <p class="col-label">Nível 5 · ordenado por duração</p>
 <table>
 <thead>
@@ -388,9 +537,8 @@ Nos três desafios e nos três níveis:
 <tr><td>ECDH</td><td>9 min 51 s</td><td>90,5%</td></tr>
 </tbody>
 </table>
-<p class="claims-note">A CPU reportada acompanha a duração da carga, não o custo por operação.</p>
 </div>
-<div class="fragment" data-fragment-index="4">
+<div class="fragment" data-fragment-index="3">
 <p class="col-label">Geração de chave · operação de curva</p>
 <div class="chart">
 <div class="chart-row">
