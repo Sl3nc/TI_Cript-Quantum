@@ -1,4 +1,4 @@
-# Criptografia Pós-Quântica: Impactos No Uso Comum
+# Criptografia Pós-Quântica: Impactos no Uso Comum
 
 PUC Minas - Instituto de Ciências Exatas e Informática
 
@@ -53,7 +53,7 @@ Executada em computadores comuns.
 
 ### Justificativa
 
-Considerando essa eminente adoção da criptografia pós-quântica, **quais são os impactos dela no uso comum?**
+Considerando essa iminente adoção da criptografia pós-quântica, **quais são os impactos dela no uso comum?**
 
 Sem os dados, não saberemos!
 
@@ -140,7 +140,7 @@ Representam os impactos e comportamentos dos algoritmos na máquina.
 | Tempo de execução                      |       s |
 | Uso médio de CPU                       |       % |
 | Uso médio de Memória RAM               |     MiB |
-| Tempo por operação (etapas do desafio) |  s / op |
+| Tempo por operação (etapas do desafio) | µs / op |
 
 ---
 
@@ -163,7 +163,7 @@ Amplamente utilizados em sistemas reais.
 ### 3) Seleção dos pares de algoritmos
 
 - Resolvem o mesmo desafio.
-- Implementados nos niveis 1, 3 e 5 do NIST. <!-- .element: class="fragment" -->
+- Implementados nos níveis 1, 3 e 5 do NIST. <!-- .element: class="fragment" -->
 - Submetidos a 250.000 repetições. <!-- .element: class="fragment" -->
 
 | Desafio         | Clássico (OpenSSL) | Pós-quântico (liboqs) |
@@ -180,7 +180,7 @@ Amplamente utilizados em sistemas reais.
 
 Testes isolados e monitorados
 
-Mesmos recursos por contâiner
+Mesmos recursos por contêiner
 
 | Ferramenta | Função                       |
 | ---------- | ---------------------------- |
@@ -260,7 +260,7 @@ Nos três desafios e nos três níveis:
 
 <ul class="claims-wide-list">
 <li>No nível 5, McEliece é ~9,5× mais rápido.</li>
-<li class="fragment" data-fragment-index="1">A geração de chaves do McEliece é, em média, ~777× mais lento e ~2.2× maior.</li>
+<li class="fragment" data-fragment-index="1">A geração de chaves do McEliece é, em média, ~777× mais lenta e ~2,2× maior.</li>
 <li class="fragment" data-fragment-index="2">Chave gerada uma vez é o mais próximo do uso real.</li>
 </ul>
 
@@ -276,11 +276,11 @@ Nos três desafios e nos três níveis:
 <p class="col-label">Geração de chave · nível 5</p>
 <table>
 <thead>
-<tr><th>Algoritmo</th><th>Tempo</th><th>Razão</th></tr>
+<tr><th>Algoritmo</th><th>Tempo</th></tr>
 </thead>
 <tbody>
-<tr><td>ECIES</td><td>0,26 ms</td><td>1×</td></tr>
-<tr><td>McEliece</td><td>204,37 ms</td><td>777× mais lento</td></tr>
+<tr><td>ECIES</td><td>0,26 ms</td></tr>
+<tr><td>McEliece</td><td>204,37 ms</td></tr>
 </tbody>
 </table>
 <p class="claims-note">Única etapa em que o McEliece perde para o ECIES.</p>
@@ -415,14 +415,14 @@ Nos três desafios e nos três níveis:
 <div class="claims-stage claims-stage-wide">
 <div class="stage-base">
 <p class="col-label">Tempo por operação · nível 5 · 250 mil ciclos</p>
-<table>
+<table class="table-narrow">
 <thead>
-<tr><th>Operação</th><th>ECDH</th><th>KEM</th><th>Razão</th></tr>
+<tr><th>Operação</th><th>ECDH</th><th>KEM</th></tr>
 </thead>
 <tbody>
-<tr><td>Geração de chave</td><td>251,21 µs</td><td>22,68 µs</td><td>11,1×</td></tr>
-<tr><td>Encapsulamento</td><td>460,53 µs</td><td>24,20 µs</td><td>19,0×</td></tr>
-<tr><td>Desencapsulamento</td><td>459,77 µs</td><td>27,57 µs</td><td>16,7×</td></tr>
+<tr><td>Geração de chave</td><td>251,21 µs</td><td>22,68 µs</td></tr>
+<tr><td>Encapsulamento</td><td>460,53 µs</td><td>24,20 µs</td></tr>
+<tr><td>Desencapsulamento</td><td>459,77 µs</td><td>27,57 µs</td></tr>
 </tbody>
 </table>
 <p class="claims-note">No ECDH, encapsular e desencapsular custam 1,8× a geração de chave; no KEM, as três custam o mesmo.</p>
@@ -580,7 +580,7 @@ Menor em processamento, maior em armazenamento.
 
 #### Os algoritmos pós-quânticos são eficientes o bastante para o uso cotidiano?
 
-Sim, com ressalvas que dependem do desafio e do parâmetro
+Sim, com ressalvas que dependem do desafio e do parâmetro.
 
 ---
 
@@ -590,7 +590,7 @@ Sim, com ressalvas que dependem do desafio e do parâmetro
 
 Migração viável, mas como projeto de engenharia.
 
-- Elevar o nível de segurança **não implica necessáriamente** em maior custo.
+- Elevar o nível de segurança **não implica necessariamente** em maior custo.
 - **Não é apenas uma troca de biblioteca**: exige planejamento, medição e validação.
 - **Dimensionar o armazenamento** para chaves maiores.
 
