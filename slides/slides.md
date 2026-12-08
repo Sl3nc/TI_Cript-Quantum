@@ -100,14 +100,6 @@ Avalia a viabilidade da criptografia pós-quântica em **dispositivos restritos*
 
 ## Metodologia
 
-### Sequência de etapas
-
-<img class="flow" src="assets/img/M(2).png" alt="Fluxograma da metodologia">
-
----
-
-## Metodologia
-
 ### Benchmark
 
 <div class="cols cols-bench">
