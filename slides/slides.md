@@ -57,11 +57,11 @@ Considerando essa eminente migração, quais são os impactos dela no uso comum?
 
 Sem os dados, não saberemos!
 
-- Seu computador pessoal ficará mais lento? <!-- .element: class="fragment" -->
+- Seu computador pessoal ficará mais lento?
 
-- Precisará investir em mais armazenamento? <!-- .element: class="fragment" -->
+- Precisará investir em mais armazenamento?
 
-- Enviar e-mails e mensagens irá demorar mais? <!-- .element: class="fragment" -->
+- Enviar e-mails e mensagens irá demorar mais?
 
 <!-- Destacar a falta de dados para conhecer como sera esse impacto? -->
 
@@ -72,7 +72,7 @@ Sem os dados, não saberemos!
 ### Objetivos
 
 1. Qual é o custo computacional dos esquemas pós-quânticos frente aos equivalentes clássicos em hardware convencional?
-2. Os algoritmos pós-quânticos são eficientes o bastante para o uso cotidiano? <!-- .element: class="fragment" -->
+2. Os algoritmos pós-quânticos são eficientes o bastante para o uso cotidiano?
 
 ---
 
@@ -135,12 +135,12 @@ Avalia a viabilidade da criptografia pós-quântica em **dispositivos restritos*
 
 Representam os impactos e comportamentos dos algoritmos na máquina.
 
-| Indicador                | Unidade |
-| ------------------------ | ------: |
-| Tempo de execução        |       s |
-| Uso médio de CPU         |       % |
-| Uso médio de Memória RAM |     MiB |
-| Tempo por operação (etapas do desafio)       |  s / op |
+| Indicador                              | Unidade |
+| -------------------------------------- | ------: |
+| Tempo de execução                      |       s |
+| Uso médio de CPU                       |       % |
+| Uso médio de Memória RAM               |     MiB |
+| Tempo por operação (etapas do desafio) |  s / op |
 
 ---
 
@@ -150,11 +150,11 @@ Representam os impactos e comportamentos dos algoritmos na máquina.
 
 Amplamente utilizados em sistemas reais.
 
-| Desafio         | Operações                                                                  |
-| --------------- | -------------------------------------------------------------------------- |
-| Cifração        | keygen → encaps → kdf → encrypt → decaps → kdf → decrypt                   |
-| Assinatura      | keygen → sign → verify                                                     |
-| Troca de chave  | keygen → encaps → decaps                                                   |
+| Desafio        | Operações                                                |
+| -------------- | -------------------------------------------------------- |
+| Cifração       | keygen → encaps → kdf → encrypt → decaps → kdf → decrypt |
+| Assinatura     | keygen → sign → verify                                   |
+| Troca de chave | keygen → encaps → decaps                                 |
 
 ---
 
@@ -162,15 +162,15 @@ Amplamente utilizados em sistemas reais.
 
 ### 3) Seleção dos pares de algoritmos
 
-- Resolvem o mesmo desafio. 
+- Resolvem o mesmo desafio.
 - Implementados nos niveis 1, 3 e 5 do NIST. <!-- .element: class="fragment" -->
 - Submetidos a 250.000 repetições. <!-- .element: class="fragment" -->
 
-| Desafio         | Tradicional (OpenSSL) | Pós-quântico (liboqs) |
-| --------------- | --------------------- | --------------------- |
-| Assinatura      | ECDSA                 | DSS                   |
-| Troca de chaves | ECDH                  | KEM                   |
-| Cifração        | ECIES                 | McEliece              |
+| Desafio         | Clássico (OpenSSL) | Pós-quântico (liboqs) |
+| --------------- | ------------------ | --------------------- |
+| Assinatura      | ECDSA              | DSS                   |
+| Troca de chaves | ECDH               | KEM                   |
+| Cifração        | ECIES              | McEliece              |
 
 ---
 
@@ -182,12 +182,12 @@ Testes isolados e monitorados
 
 Mesmos recursos por contâiner
 
-| Ferramenta | Função                        |
-| ---------- | ----------------------------- |
-| Docker     | Ambiente isolado de execução  |
-| cAdvisor   | Coleta de uso de recursos     |
-| Prometheus | Extração das métricas         |
-| Grafana    | Dashboards e gráficos         |
+| Ferramenta | Função                       |
+| ---------- | ---------------------------- |
+| Docker     | Ambiente isolado de execução |
+| cAdvisor   | Coleta de uso de recursos    |
+| Prometheus | Extração das métricas        |
+| Grafana    | Dashboards e gráficos        |
 
 ---
 
@@ -254,13 +254,12 @@ Nos três desafios e nos três níveis:
 
 ## Resultados
 
-### ECIES vs McEliece
+### **ECIES** (_Clássico_) vs **McEliece** (_Pós-Quântico_)
 
-- McEliece varia consumo de RAM por nível.
-- McEliece ~9,5× mais rápido no total: ~89,4% menos tempo de CPU.
-- Keygen custa 204,37 ms, mas responde por só 0,17% a 0,35% do ciclo (chave gerada uma vez).
-- Memória média 3,15 MiB contra 1,38 MiB; chave chega a ~1,29 MiB (133 B no ECIES).
-- O preço da resistência quântica está em gerar, armazenar e transmitir chaves, não em cifrar.
+- No nível 5, McEliece é ~9,5× mais rápido.
+- A geração de chaves do ECIES é ~10× menor.
+- Chave gerada uma vez é o mais próximo do uso real.
+- McEliece é o que mais varia consumo de RAM por nível.
 
 ![](assets/img/ecies-mcelice.png)
 
@@ -278,12 +277,12 @@ Nos três desafios e nos três níveis:
 
 ## Resultados
 
-### ECDSA vs DSS
+### **ECDSA** (_Clássico_) vs **DSS** (_Pós-Quântico_)
 
-- DSS ~3,8× mais rápido no ciclo completo, com memória equivalente.
-- Verificação 3,0×, 16,8× e 8,8× mais rápida nos 3 níveis.
-- Nível 1: ECDSA assina 2,7× mais rápido (35,83 µs contra 96,36 µs).
-- ECDSA cresce ~7,4× do nível 1 ao 5; DSS, ~2,3×.
+- DSS mais rápido em 8 das 9 operações, nos três níveis.
+- No nível 1 o ECDSA assina 2,7× mais rápido.
+- Quanto maior o nível, maior a vantagem do DSS.
+- O nível 3 do ECDSA é 2× mais lento que seu nível 5.
 
 ![](assets/img/dss-ecdsa.png)
 
@@ -300,12 +299,12 @@ Nos três desafios e nos três níveis:
 
 ## Resultados
 
-### ECDH vs KEM
+### **ECDH** (_Clássico_) vs **KEM** (_Pós-Quântico_)
 
-- Maior vantagem do estudo: KEM 12×, 105× e 33× mais rápido nos níveis 1, 3 e 5.
-- Nível 5: keygen ~11×, encapsulamento ~19× e desencapsulamento ~17× mais rápidos.
-- As três operações do KEM custam o mesmo (~23 a 28 µs).
-- Contrapartida: chave pública ~12× maior.
+- As três operações do KEM tem custo aproximado.
+- No ECDH, encapsular e desencapsular custam 1,8× o keygen.
+- O KEM cresce linearmente com a chave (2,1×).
+- Difícil medição do KEM pelo minúsculo tempo de execução
 
 ![](assets/img/ecdh-kem.png)
 
@@ -324,10 +323,10 @@ Nos três desafios e nos três níveis:
 
 ### Principais Resultados
 
-- Ganho vem da implementação: os três clássicos foram mais lentos no nível 3 que no 5 (curva P-384 sem otimização no OpenSSL).
-- Níveis 1 e 5 comparam melhor; benchmark de PQC deve ser lido junto da implementação. <!-- .element: class="fragment" -->
-- A vantagem sai do processador e vai para armazenamento e transmissão. <!-- .element: class="fragment" -->
-- CPU isolada engana em cargas curtas: as execuções do KEM duraram de 8 a 18 s. <!-- .element: class="fragment" -->
+- **A principal desvantagem dos pós-quânticos está no tamanho da chave:** _12× / 19,5× / 10.2×_.
+- **Diferentes escalonamentos:** _tempo de execução dos pós-quânticos cresce ~2× do nível 1 ao 5, clássicos ~6×._ <!-- .element: class="fragment" -->
+- **CPU isolada engana em cargas curtas:** _as execuções do KEM duraram de 8 a 18 s._ <!-- .element: class="fragment" -->
+- **Impactos da implementação:** _os três clássicos foram mais lentos no nível 3 que no 5 (curva P-384 sem otimização no OpenSSL)._ <!-- .element: class="fragment" -->
 
 ---
 
@@ -335,10 +334,13 @@ Nos três desafios e nos três níveis:
 
 ### Respostas às Questões
 
-| Questão                                                                                                                 | Resposta                                                  |
-| ----------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
-| Qual é o **custo computacional dos esquemas pós-quânticos** frente aos equivalentes clássicos em hardware convencional? | Preparada em processamento; parcial em armazenamento      |
-| Os algoritmos pós-quânticos **são eficientes o bastante** para o uso cotidiano?                                         | Sim, com ressalvas que dependem do desafio e do parâmetro |
+#### Qual é o custo computacional dos esquemas pós-quânticos frente aos equivalentes clássicos em hardware convencional?
+
+Preparada em processamento; parcial em armazenamento
+
+#### Os algoritmos pós-quânticos são eficientes o bastante para o uso cotidiano?
+
+Sim, com ressalvas que dependem do desafio e do parâmetro
 
 ---
 
@@ -346,16 +348,16 @@ Nos três desafios e nos três níveis:
 
 ### Principais Descobertas
 
-Migração viável, mas como projeto de engenharia
+Migração viável, mas como projeto de engenharia.
 
-- Elevar o nível de segurança não implica necessáriamente em maior custo;
-- Não tratar como troca de biblioteca, pois exige planejamento, medição e validação; <!-- .element: class="fragment" -->
-- Dimensionar orçamento de armazenamento para chaves e textos cifrados maiores. <!-- .element: class="fragment" -->
+- Elevar o nível de segurança não implica necessáriamente em maior custo.
+- Não é apenas uma troca de biblioteca, pois exige planejamento, medição e validação.
+- Dimensionar orçamento de armazenamento para chaves e textos cifrados maiores.
 
+### Ressalvas
 
-### Ressalvas <!-- .element: class="fragment" -->
-- Ataques físicos, de canal lateral e de injeção de falhas continuam viáveis; <!-- .element: class="fragment" -->
-- Contramedidas acrescentam custo que o benchmark não captura. <!-- .element: class="fragment" -->
+- Ataques físicos, de canal lateral e de injeção de falhas continuam viáveis.
+- Contramedidas acrescentam custo que o benchmark não captura.
 
 ---
 
@@ -368,8 +370,36 @@ Migração viável, mas como projeto de engenharia
 | Algoritmos     | HQC, SLH-DSA e Falcon                           |
 | Plataformas    | ARM e IoT de baixo consumo                      |
 | Métricas       | Energia, tráfego e latência de handshake em TLS |
-| implementações | Comparar com outras bibliotecas e arquiteturas  |
+| Implementações | Comparar com outras bibliotecas e arquiteturas  |
 
 ---
 
 ## Principais Referências
+
+<div class="references">
+
+<p class="col-label">Ameaça e padronização</p>
+
+<ul>
+  <li>DAM, D.-T. et al. A survey of post-quantum cryptography: start of a new race. <em>Cryptography</em>, v. 7, n. 3, 2023.</li>
+  <li>BAVDEKAR, R. et al. Post quantum cryptography: techniques, challenges, standardization, and directions for future research. arXiv:2202.02826, 2022.</li>
+  <li>NATIONAL INSTITUTE OF STANDARDS AND TECHNOLOGY (NIST). <em>NIST releases first 3 finalized post-quantum encryption standards</em>. 2024.</li>
+</ul>
+
+<p class="col-label">Desempenho e migração</p>
+
+<ul>
+  <li>SOSNOWSKI, M. et al. The performance of post-quantum TLS 1.3. In: <em>Companion of the 19th International Conference on Emerging Networking Experiments and Technologies</em>. ACM, 2023. p. 1–9.</li>
+  <li>ABBASI, M. et al. A practical performance benchmark of post-quantum algorithms. <em>Cryptography</em>, v. 9, n. 2, p. 32, 2025.</li>
+  <li>SOUVATZIDAKI, K. et al. Post-quantum key exchange in TLS 1.3: further analysis and benchmarks. <em>Cryptography</em>, v. 9, n. 4, p. 73, 2025.</li>
+  <li>HANNA, Y. et al. Post-quantum cryptography for internet of things: a survey and performance analysis. arXiv, 2024.</li>
+</ul>
+
+<p class="col-label">Segurança de implementação</p>
+
+<ul>
+  <li>CANTO, A. C. et al. Algorithmic security is insufficient: a comprehensive survey on implementation attacks haunting post-quantum security. <em>Cryptography</em>, 2023.</li>
+  <li>WANG, R.; BRISFORS, M.; DUBROVA, E. A side-channel attack on a higher-order masked Crystals-Kyber implementation. In: <em>Applied Cryptography and Network Security (ACNS)</em>. Springer, 2024. p. 301–324.</li>
+</ul>
+
+</div>

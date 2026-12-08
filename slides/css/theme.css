@@ -758,20 +758,38 @@
 
 /* ---------- slides com imagem ---------- */
 
-.reveal section:has(img):not(:has(> ul)) img {
+.reveal section:has(img):not(.bleed) img {
   display: block;
-  height: 430px;
-  width: auto;
+  width: 100%;
+  height: auto;
   margin: 34px auto 0;
-}
-
-.reveal section:has(> ul) img {
-  float: left;
-  height: 420px;
-  width: auto;
-  margin: 6px 48px 24px 0;
 }
 
 .reveal section:has(> ul) ul {
   margin-top: 6px;
+}
+
+/* ---------- referências ---------- */
+
+.references {
+  font-size: 15px;
+  line-height: 1.42;
+}
+
+.references .col-label {
+  margin: 18px 0 8px;
+}
+
+.references .col-label:first-child {
+  margin-top: 0;
+}
+
+.references ul {
+  display: block;
+  margin: 0;
+  padding-left: 18px;
+}
+
+.references li {
+  margin-bottom: 7px;
 }
