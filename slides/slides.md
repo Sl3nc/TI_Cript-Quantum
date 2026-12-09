@@ -2,7 +2,7 @@
 
 # Criptografia Pós-Quântica: Impactos no Uso Comum
 
-PUC Minas · Instituto de Ciências Exatas e Informática
+PUC Minas · Instituto de Ciências Exatas e de Informática
 
 Integrantes:
 
@@ -11,7 +11,7 @@ Integrantes:
 
 Orientador:
 
-- Sinaide Bezerra Nunes
+- Sinaide Nunes Bezerra
 
 ---
 
@@ -497,7 +497,7 @@ Nos três desafios e nos três níveis, o pós-quântico:
 <ul>
 <li><strong>A principal desvantagem dos pós-quânticos está no tamanho da chave:</strong> <em>19,5× / 11,8× / 10.209×</em></li>
 <li class="fragment" data-fragment-index="1"><strong>Diferentes escalonamentos:</strong> <em>tempo de execução dos pós-quânticos cresce ~2× do nível 1 ao 5, clássicos ~6×.</em></li>
-<li class="fragment" data-fragment-index="2"><strong>O custo do algoritmo aparece no tempo por operação:</strong> <em>o consumo médio de CPU varia com a duração da carga.</em></li>
+<li class="fragment" data-fragment-index="2"><strong>O consumo médio de CPU, isoladamente, é uma métrica enganosa para execuções curtas:</strong> <em>a média varia com a duração da carga.</em></li>
 <li class="fragment" data-fragment-index="3"><strong>Impactos da implementação:</strong> <em>os três clássicos foram mais lentos no nível 3 que no 5 (curva P-384 sem otimização no OpenSSL).</em></li> 
 </ul>
 
