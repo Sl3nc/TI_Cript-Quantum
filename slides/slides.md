@@ -1,6 +1,8 @@
+<!-- .slide: class="slide-cover" data-background-color="#0d1e33" -->
+
 # Criptografia Pós-Quântica: Impactos no Uso Comum
 
-PUC Minas - Instituto de Ciências Exatas e Informática
+PUC Minas · Instituto de Ciências Exatas e Informática
 
 Integrantes:
 
@@ -13,13 +15,15 @@ Orientador:
 
 ---
 
+<!-- .slide: class="slide-quote" -->
+
 <!-- Contexto -->
 
 <!-- Segundo Laure Locascio, diretora do Instituo Nacional de Padrões e Tecnologia dos Estados Unidos -->
 
 ## Introdução
 
-"Especialistas preveem que **computadores quânticos** capazes de **quebrar as criptografias atuais** poderão surgir dentro de **uma década**, ameaçando a segurança e a privacidade de indivíduos, organizações e nações."
+“Especialistas preveem que **computadores quânticos** capazes de **quebrar as criptografias atuais** poderão surgir dentro de **uma década**, ameaçando a segurança e a privacidade de indivíduos, organizações e nações.”
 
 > Laurie Locascio, diretora do NIST (tradução adaptada). [Fonte: _The Record_](https://therecord.media/nist-selects-first-group-of-quantum-resistant-encryption-tools) <citation src="1"></citation>
 
@@ -27,15 +31,19 @@ Orientador:
 
 ---
 
+<!-- .slide: class="slide-quote" -->
+
 ## Introdução
 
-"**84% das organizações** acreditam que pelo menos parte de seus dados criptografados **já estão vulneráveis** a ataques de _Harvest now, decrypt later_".
+“**84% das organizações** acreditam que pelo menos parte de seus dados criptografados **já estão vulneráveis** a ataques de _Harvest now, decrypt later_”.
 
 > Pesquisa com 1.001 decisores de TI e cibersegurança nos EUA, Reino Unido e Austrália (DigiCert/Propeller Insights, 2026). [Fonte](https://digicert.com/news/quantum-security-deployment-remains-stuck) <citation src="1"></citation>
 
 <!-- Captura dados criptografados para decifra-los quando computadores quânticos estiverem acessíveis. -->
 
 ---
+
+<!-- .slide: class="slide-pqc" -->
 
 ## Introdução
 
@@ -46,6 +54,8 @@ Nova geração de algoritmos criptográficos projetados para resistir a ataques 
 Executada em computadores comuns.
 
 ---
+
+<!-- .slide: class="slide-goals" -->
 
 <!-- Como isso chega ao usuário - Problema - Justificativa -->
 
@@ -66,6 +76,8 @@ Sem os dados, não saberemos!
 
 ---
 
+<!-- .slide: class="slide-nist" -->
+
 ## Fundamentação Teórica
 
 ### Papel do NIST
@@ -84,19 +96,23 @@ Categoriza em 5 níveis a proteção imposta pelos algoritmos:
 
 ---
 
+<!-- .slide: class="slide-works" -->
+
 ## Trabalhos Relacionados
 
 ### Souvatzidaki et al., 2025
 
 Investiga o comportamento dos esquemas pós-quânticos em **protocolos de transporte seguros**.
 
-### HANNA et al., 2024;
+### HANNA et al., 2024
 
 Avalia a viabilidade da criptografia pós-quântica em **dispositivos restritos**, como plataformas IoT.
 
 <!-- Os trabalhos existentes se concentram na análise de contextos específicos. Diferentemente dessas abordagens, este estudo avança ao realizar uma avaliação do desempenho em uso comum -->
 
 ---
+
+<!-- .slide: class="slide-bench" -->
 
 ## Metodologia
 
@@ -121,6 +137,8 @@ Avalia a viabilidade da criptografia pós-quântica em **dispositivos restritos*
 
 ---
 
+<!-- .slide: class="slide-metrics" -->
+
 ## Metodologia
 
 ### 1) Planejar as Métricas
@@ -136,6 +154,8 @@ Representam os impactos e comportamentos dos algoritmos na máquina.
 
 ---
 
+<!-- .slide: class="slide-challenges" -->
+
 ## Metodologia
 
 ### 2) Definir os Desafios
@@ -149,6 +169,8 @@ Amplamente utilizados em sistemas reais.
 | Troca de chave | keygen → encaps → decaps                                 |
 
 ---
+
+<!-- .slide: class="slide-pairs" -->
 
 ## Metodologia
 
@@ -166,6 +188,8 @@ Amplamente utilizados em sistemas reais.
 
 ---
 
+<!-- .slide: class="slide-stack" -->
+
 ## Metodologia
 
 ### 4) Execução dos testes
@@ -182,6 +206,8 @@ Mesmos recursos por contêiner
 | Grafana    | Dashboards e gráficos        |
 
 ---
+
+<!-- .slide: class="slide-overview" -->
 
 ## Resultados
 
@@ -244,6 +270,8 @@ Nos três desafios e nos três níveis, o pós-quântico:
 </table>
 
 ---
+
+<!-- .slide: class="slide-result" -->
 
 ## Resultados
 
@@ -315,6 +343,8 @@ Nos três desafios e nos três níveis, o pós-quântico:
 | Cifragem / decifragem | 2.50 / 2.08 µs | 1.45 / 1.50 µs | -->
 
 ---
+
+<!-- .slide: class="slide-result" -->
 
 ## Resultados
 
@@ -390,6 +420,8 @@ Nos três desafios e nos três níveis, o pós-quântico:
 
 ---
 
+<!-- .slide: class="slide-result" -->
+
 ## Resultados
 
 ### **ECDH** (_Clássico_) vs **KEM** (_Pós-Quântico_)
@@ -454,6 +486,8 @@ Nos três desafios e nos três níveis, o pós-quântico:
 | Desencapsulamento    |  459.77 µs | 27.57 µs | -->
 
 ---
+
+<!-- .slide: class="slide-result" -->
 
 ## Resultados
 
@@ -593,6 +627,8 @@ Nos três desafios e nos três níveis, o pós-quântico:
 
 ---
 
+<!-- .slide: class="slide-qa" -->
+
 ## Conclusão
 
 ### Respostas às Questões
@@ -607,13 +643,14 @@ Sim, com ressalvas que dependem do desafio e do parâmetro.
 
 ---
 
+<!-- .slide: class="slide-findings" -->
+
 ## Conclusão
 
-### Principais Descobertas
+### Considerações Finais
 
 Migração viável, mas como projeto de engenharia.
 
-- Elevar o nível de segurança **não implica necessariamente** em maior custo.
 - **Não é apenas uma troca de biblioteca**: exige planejamento, medição e validação.
 - **Dimensionar o armazenamento** para chaves maiores.
 
@@ -622,6 +659,8 @@ Migração viável, mas como projeto de engenharia.
 - Ataques físicos, de canal lateral e de injeção de falhas **continuam viáveis**.
 
 ---
+
+<!-- .slide: class="slide-future" -->
 
 ## Conclusão
 
@@ -635,6 +674,8 @@ Migração viável, mas como projeto de engenharia.
 | Implementações | Comparar com outras bibliotecas e arquiteturas  |
 
 ---
+
+<!-- .slide: class="slide-refs" -->
 
 ## Principais Referências
 
